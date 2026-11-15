@@ -1,0 +1,227 @@
+// BuildTrack — traditional relational ER diagram (CSE489)
+// Paste all contents into https://dbdiagram.io/d
+// This is a logical SQL-style schema for the faculty lab, not a Firestore schema.
+// PK = Primary Key; FK relationships are represented by the Ref declarations.
+
+Project BuildTrack_SQL_ERD {
+  database_type: 'PostgreSQL'
+  Note: 'BuildTrack logical relational design for Android (Kotlin). 14 tables. SQL-style PKs, FKs, unique keys and cardinalities. Database implementation technology can be selected separately.'
+}
+
+Table users {
+  user_id bigint [pk, increment]
+  auth_uid varchar(128) [unique, note: 'Optional external authentication UID, e.g., Firebase Auth']
+  full_name varchar(120) [not null]
+  email varchar(200) [not null, unique]
+  phone varchar(30)
+  role varchar(20) [not null, note: 'contractor, supervisor, worker']
+  is_active boolean [not null, default: true]
+  created_at timestamp [not null]
+  Note: 'One account per app user. Store authentication credentials only via an appropriate secure auth system.'
+}
+
+Table projects {
+  project_id bigint [pk, increment]
+  contractor_id bigint [not null]
+  name varchar(180) [not null]
+  description text
+  location varchar(255)
+  budget decimal(14,2) [not null, note: 'Budget in BDT; nonnegative']
+  start_date date
+  end_date date
+  status varchar(20) [not null, note: 'planned, ongoing, completed, delayed']
+  completion_percent int [not null, default: 0, note: '0 to 100']
+  created_at timestamp [not null]
+  Note: 'Each project belongs to one contractor.'
+}
+
+Table project_members {
+  member_id bigint [pk, increment]
+  project_id bigint [not null]
+  user_id bigint [not null]
+  project_role varchar(20) [not null, note: 'supervisor or worker']
+  wage_type varchar(12) [note: 'daily or hourly; applicable to workers']
+  wage_rate decimal(12,2) [note: 'Nonnegative']
+  overtime_rate decimal(12,2) [note: 'Nonnegative']
+  assigned_at timestamp [not null]
+  is_active boolean [not null, default: true]
+
+  indexes {
+    (project_id, user_id) [unique]
+  }
+  Note: 'Bridge table for projects <-> users; a worker may be on multiple projects.'
+}
+
+Table qr_sessions {
+  qr_session_id bigint [pk, increment]
+  project_id bigint [not null]
+  created_by bigint [not null]
+  code_hash varchar(200) [not null, unique, note: 'Store short-lived random token securely; not a permanent shared QR value']
+  expires_at timestamp [not null]
+  created_at timestamp [not null]
+  is_active boolean [not null, default: true]
+  Note: 'Optional QR attendance feature; validates QR scans against a project and time window.'
+}
+
+Table attendance {
+  attendance_id bigint [pk, increment]
+  member_id bigint [not null]
+  qr_session_id bigint [note: 'Nullable for manually recorded attendance']
+  attendance_date date [not null]
+  check_in timestamp
+  check_out timestamp
+  status varchar(12) [not null, note: 'present, absent, half_day']
+  worked_hours decimal(6,2) [not null, default: 0]
+  overtime_hours decimal(6,2) [not null, default: 0]
+  method varchar(12) [not null, note: 'manual or qr']
+  recorded_by bigint [not null]
+  recorded_at timestamp [not null]
+
+  indexes {
+    (member_id, attendance_date) [unique]
+  }
+  Note: 'One record per project-member per day; membership identifies both worker and project.'
+}
+
+Table suppliers {
+  supplier_id bigint [pk, increment]
+  contractor_id bigint [not null]
+  name varchar(160) [not null]
+  phone varchar(30)
+  address text
+  created_at timestamp [not null]
+}
+
+Table materials {
+  material_id bigint [pk, increment]
+  project_id bigint [not null]
+  name varchar(160) [not null]
+  unit varchar(30) [not null, note: 'bag, kg, ton, piece, etc.']
+  minimum_stock decimal(12,2) [not null, default: 0]
+  created_at timestamp [not null]
+
+  indexes {
+    (project_id, name, unit) [unique]
+  }
+  Note: 'Current stock is computed as SUM(stock_transactions.quantity_delta), avoiding redundant stored totals.'
+}
+
+Table stock_transactions {
+  stock_transaction_id bigint [pk, increment]
+  material_id bigint [not null]
+  supplier_id bigint [note: 'Optional; usually present for a purchase']
+  recorded_by bigint [not null]
+  transaction_type varchar(15) [not null, note: 'purchase, usage, adjustment']
+  quantity_delta decimal(12,2) [not null, note: 'Positive = stock in; negative = stock out']
+  unit_cost decimal(12,2) [note: 'Purchase price per unit; optional for usage']
+  transaction_date timestamp [not null]
+  receipt_url text
+  Note: 'Inventory ledger. Purchases increase stock; usage decreases stock. Prevent stock below zero in transactions.'
+}
+
+Table payroll {
+  payroll_id bigint [pk, increment]
+  member_id bigint [not null]
+  period_start date [not null]
+  period_end date [not null]
+  regular_pay decimal(14,2) [not null, default: 0]
+  overtime_pay decimal(14,2) [not null, default: 0]
+  total_pay decimal(14,2) [not null, default: 0]
+  calculated_at timestamp [not null]
+
+  indexes {
+    (member_id, period_start, period_end) [unique]
+  }
+  Note: 'Worker/project is known from member_id; paid amount is computed from payroll_payments to prevent duplication.'
+}
+
+Table payroll_payments {
+  payment_id bigint [pk, increment]
+  payroll_id bigint [not null]
+  amount decimal(14,2) [not null, note: 'Must be positive']
+  paid_at timestamp [not null]
+  method varchar(30) [not null, note: 'cash, bank, mobile_banking, etc.']
+  reference_no varchar(100)
+  recorded_by bigint [not null]
+  Note: 'Supports partial payments and payment history.'
+}
+
+Table expenses {
+  expense_id bigint [pk, increment]
+  project_id bigint [not null]
+  created_by bigint [not null]
+  category varchar(30) [not null, note: 'labor, materials, equipment, transport, other']
+  description text
+  amount decimal(14,2) [not null, note: 'Must be positive']
+  expense_date date [not null]
+  receipt_url text
+  stock_transaction_id bigint [unique, note: 'Nullable. For material purchase costs; one ledger entry per purchase']
+  payroll_payment_id bigint [unique, note: 'Nullable. For wages actually paid; one ledger entry per payment']
+  created_at timestamp [not null]
+  Note: 'Single expense ledger for budget reporting. Use at most one of stock_transaction_id/payroll_payment_id; create matching entries together to avoid double counting.'
+}
+
+Table tasks {
+  task_id bigint [pk, increment]
+  project_id bigint [not null]
+  assigned_member_id bigint [not null]
+  created_by bigint [not null]
+  title varchar(180) [not null]
+  description text
+  priority varchar(10) [not null, note: 'low, medium, high']
+  status varchar(20) [not null, note: 'pending, in_progress, completed']
+  due_date date
+  completed_at timestamp
+  created_at timestamp [not null]
+  Note: 'Task assignment is to a project member, not an arbitrary user.'
+}
+
+Table progress_updates {
+  update_id bigint [pk, increment]
+  project_id bigint [not null]
+  uploaded_by bigint [not null]
+  description text
+  completion_percent int [not null, note: '0 to 100']
+  photo_url text
+  updated_at timestamp [not null]
+}
+
+Table notifications {
+  notification_id bigint [pk, increment]
+  user_id bigint [not null]
+  project_id bigint [note: 'Optional project context']
+  type varchar(30) [not null, note: 'task, stock, budget, payment, reminder']
+  title varchar(180) [not null]
+  message text
+  is_read boolean [not null, default: false]
+  created_at timestamp [not null]
+}
+
+// SQL-style foreign key relationships
+Ref: users.user_id < projects.contractor_id
+Ref: projects.project_id < project_members.project_id
+Ref: users.user_id < project_members.user_id
+Ref: projects.project_id < qr_sessions.project_id
+Ref: users.user_id < qr_sessions.created_by
+Ref: project_members.member_id < attendance.member_id
+Ref: qr_sessions.qr_session_id < attendance.qr_session_id
+Ref: users.user_id < attendance.recorded_by
+Ref: users.user_id < suppliers.contractor_id
+Ref: projects.project_id < materials.project_id
+Ref: materials.material_id < stock_transactions.material_id
+Ref: suppliers.supplier_id < stock_transactions.supplier_id
+Ref: users.user_id < stock_transactions.recorded_by
+Ref: project_members.member_id < payroll.member_id
+Ref: payroll.payroll_id < payroll_payments.payroll_id
+Ref: users.user_id < payroll_payments.recorded_by
+Ref: projects.project_id < expenses.project_id
+Ref: users.user_id < expenses.created_by
+Ref: stock_transactions.stock_transaction_id - expenses.stock_transaction_id
+Ref: payroll_payments.payment_id - expenses.payroll_payment_id
+Ref: projects.project_id < tasks.project_id
+Ref: project_members.member_id < tasks.assigned_member_id
+Ref: users.user_id < tasks.created_by
+Ref: projects.project_id < progress_updates.project_id
+Ref: users.user_id < progress_updates.uploaded_by
+Ref: users.user_id < notifications.user_id
+Ref: projects.project_id < notifications.project_id

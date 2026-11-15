@@ -1,0 +1,88 @@
+============================================================
+                    AI USAGE DECLARATION
+============================================================
+
+Name: Tahmid Faiyaz
+Student ID: 23201212
+Assignment: CSE489 - BuildTrack, Project Milestone 1
+            (Traditional Database Schema and Android Wireframes)
+Date: ______________________________
+
+------------------------------------------------------------
+1. AI TOOLS USED (check all that apply)
+------------------------------------------------------------
+[ ] None
+[X] ChatGPT
+[ ] GitHub Copilot
+[ ] Google Gemini
+[ ] Claude
+[ ] Cursor
+[ ] Other: ________________
+
+------------------------------------------------------------
+2. PURPOSE OF AI USE (check all that apply)
+------------------------------------------------------------
+[X] Learning/understanding concepts
+[ ] Debugging my code
+[X] Generating code snippets (DBML schema definitions only)
+[X] Writing text content
+[X] Design/styling ideas
+[X] Image generation (wireframe/flowchart visual drafts)
+[X] Other: Database modeling and navigation-flow planning
+
+------------------------------------------------------------
+3. DESCRIPTION OF AI USE
+------------------------------------------------------------
+I used ChatGPT to plan and document BuildTrack, a proposed Kotlin
+Android application for construction project, workforce, expense,
+material, payroll, and task management. AI assistance included:
+- Expanding and organizing the proposed application features.
+- Preparing an initial Firestore-oriented logical schema, then
+  revising the diagram as a traditional relational SQL-style ERD
+  following the faculty's clarification.
+- Drafting DBML tables, fields, primary/foreign key references,
+  and relationship explanations for dbdiagram.io.
+- Drafting low-fidelity Android screen wireframes and labeled
+  navigation / button-transition diagrams.
+- Helping organize the Milestone 1 GitHub submission materials.
+
+The materials are planning and design drafts, not a completed
+Android implementation. I am responsible for reviewing, correcting,
+and explaining the final submitted schema and wireframes.
+
+------------------------------------------------------------
+4. AI-ASSISTED SECTIONS
+------------------------------------------------------------
+File/section: Schema/BuildTrack_Schema.dbml
+AI assistance: Table design, fields, SQL-style relationships, DBML.
+
+File/section: Schema/BuildTrack_ERD.png
+AI assistance: Logical ERD layout and relationship planning.
+
+File/section: Wireframes/BuildTrack_Wireframes.pdf
+AI assistance: Low-fidelity screens and proposed screen content.
+
+File/section: Wireframes/BuildTrack_Navigation_Flow.pdf
+AI assistance: Screen transitions and labeled button navigation.
+
+File/section: README.md (if an AI-drafted version is included)
+AI assistance: Project description and submission structure.
+
+Note: Update these names to match the files actually committed to
+GitHub, and remove entries that are not included in the submission.
+
+------------------------------------------------------------
+5. DECLARATION
+------------------------------------------------------------
+I declare that:
+- This disclosure is complete and accurate.
+- I understand all code and design artifacts in my submission.
+- I can explain and modify my work if asked.
+- I take full responsibility for my submission.
+
+Signature: Tahmid Faiyaz
+Date: 15/11/26
+
+============================================================
+Save as: Doc/AI_Declaration.txt
+============================================================
