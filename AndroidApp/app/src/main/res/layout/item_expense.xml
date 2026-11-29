@@ -1,0 +1,49 @@
+
+
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="#F0F0F7"
+    android:padding="16dp"
+    android:layout_marginBottom="12dp">
+
+    <TextView
+        android:id="@+id/tvExpenseDescription"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Expense Description"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textColor="#212121" />
+
+    <TextView
+        android:id="@+id/tvExpenseCategory"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Category: Materials"
+        android:textSize="14sp"
+        android:textColor="#555555"
+        android:layout_marginTop="8dp" />
+
+    <TextView
+        android:id="@+id/tvExpenseDate"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Date: 2026-11-29"
+        android:textSize="14sp"
+        android:textColor="#555555"
+        android:layout_marginTop="5dp" />
+
+    <TextView
+        android:id="@+id/tvExpenseAmount"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="৳15,000"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:textColor="#166534"
+        android:layout_marginTop="12dp" />
+
+</LinearLayout>

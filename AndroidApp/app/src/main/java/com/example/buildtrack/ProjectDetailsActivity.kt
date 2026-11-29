@@ -29,9 +29,13 @@ class ProjectDetailsActivity : AppCompatActivity() {
 
     private lateinit var progressLoading: ProgressBar
     private lateinit var progressCompletion: ProgressBar
-    private lateinit var btnEdit: Button
 
-    private var projectId: String = ""
+    private lateinit var btnEdit: Button
+    private lateinit var btnAddExpense: Button
+    private lateinit var btnViewExpenses: Button
+
+    private var projectId = ""
+
     private var projectListener: ListenerRegistration? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -42,7 +46,7 @@ class ProjectDetailsActivity : AppCompatActivity() {
         auth = FirebaseAuth.getInstance()
         db = FirebaseFirestore.getInstance()
 
-        // Receive the project ID from ProjectsActivity
+        // Receive selected project ID
         projectId = intent.getStringExtra("projectId").orEmpty()
 
         if (projectId.isBlank()) {
@@ -51,6 +55,7 @@ class ProjectDetailsActivity : AppCompatActivity() {
             return
         }
 
+        // Connect XML components
         tvName = findViewById(R.id.tvDetailName)
         tvLocation = findViewById(R.id.tvDetailLocation)
         tvBudget = findViewById(R.id.tvDetailBudget)
@@ -64,8 +69,16 @@ class ProjectDetailsActivity : AppCompatActivity() {
         progressCompletion =
             findViewById(R.id.progressCompletion)
 
-        btnEdit = findViewById(R.id.btnEditProject)
+        btnEdit =
+            findViewById(R.id.btnEditProject)
 
+        btnAddExpense =
+            findViewById(R.id.btnAddExpense)
+
+        btnViewExpenses =
+            findViewById(R.id.btnViewExpenses)
+
+        // Open Edit Project
         btnEdit.setOnClickListener {
 
             val editIntent = Intent(
@@ -74,9 +87,37 @@ class ProjectDetailsActivity : AppCompatActivity() {
             )
 
             editIntent.putExtra("projectId", projectId)
+
             startActivity(editIntent)
         }
 
+        // Open Add Expense
+        btnAddExpense.setOnClickListener {
+
+            val expenseIntent = Intent(
+                this,
+                AddExpenseActivity::class.java
+            )
+
+            expenseIntent.putExtra("projectId", projectId)
+
+            startActivity(expenseIntent)
+        }
+
+        // Open Expense Dashboard
+        btnViewExpenses.setOnClickListener {
+
+            val dashboardIntent = Intent(
+                this,
+                ExpensesActivity::class.java
+            )
+
+            dashboardIntent.putExtra("projectId", projectId)
+
+            startActivity(dashboardIntent)
+        }
+
+        // Return to project list
         findViewById<Button>(R.id.btnBackToProjects)
             .setOnClickListener {
                 finish()
@@ -98,12 +139,16 @@ class ProjectDetailsActivity : AppCompatActivity() {
             return
         }
 
+        // Disable actions until project is verified
         btnEdit.isEnabled = false
+        btnAddExpense.isEnabled = false
+        btnViewExpenses.isEnabled = false
+
         progressLoading.visibility = View.VISIBLE
 
         projectListener?.remove()
 
-        // Listen for changes to this specific project
+        // Listen for updates to the selected project
         projectListener = db.collection("projects")
             .document(projectId)
             .addSnapshotListener { document, error ->
@@ -111,37 +156,44 @@ class ProjectDetailsActivity : AppCompatActivity() {
                 progressLoading.visibility = View.GONE
 
                 if (error != null) {
+
                     btnEdit.isEnabled = false
+                    btnAddExpense.isEnabled = false
+                    btnViewExpenses.isEnabled = false
+
                     showMessage(
                         "Unable to load project: ${error.localizedMessage}"
                     )
+
                     return@addSnapshotListener
                 }
 
                 if (document == null || !document.exists()) {
-                    btnEdit.isEnabled = false
+
                     showMessage("Project not found")
                     finish()
                     return@addSnapshotListener
                 }
 
-                // Extra client-side ownership check
+                // Verify contractor ownership
                 val ownerId =
                     document.getString("contractorId")
 
                 if (ownerId != user.uid) {
-                    btnEdit.isEnabled = false
+
                     showMessage("Access denied")
                     finish()
                     return@addSnapshotListener
                 }
 
-                // Retrieve Firestore fields
+                // Read project data
                 val name =
-                    document.getString("name") ?: "Unnamed Project"
+                    document.getString("name")
+                        ?: "Unnamed Project"
 
                 val location =
-                    document.getString("location") ?: "Not specified"
+                    document.getString("location")
+                        ?: "Not specified"
 
                 val budget =
                     document.getLong("budget") ?: 0L
@@ -156,16 +208,18 @@ class ProjectDetailsActivity : AppCompatActivity() {
                     document.getString("status") ?: "Planned"
 
                 val completion =
-                    document.getLong("completionPercent")
-                        ?: 0L
+                    document.getLong("completionPercent") ?: 0L
 
-                // Update the screen
+                // Display project details
                 tvName.text = name
-                tvLocation.text = "Location: $location"
+
+                tvLocation.text =
+                    "Location: $location"
 
                 val formattedBudget =
-                    NumberFormat.getNumberInstance(Locale.US)
-                        .format(budget)
+                    NumberFormat.getNumberInstance(
+                        Locale("en", "IN")
+                    ).format(budget)
 
                 tvBudget.text =
                     "Total Budget: ৳$formattedBudget"
@@ -173,7 +227,8 @@ class ProjectDetailsActivity : AppCompatActivity() {
                 tvDates.text =
                     "Start: $startDate\nEnd: $endDate"
 
-                tvStatus.text = "Status: $status"
+                tvStatus.text =
+                    "Status: $status"
 
                 tvProgress.text =
                     "Completion: $completion%"
@@ -181,7 +236,10 @@ class ProjectDetailsActivity : AppCompatActivity() {
                 progressCompletion.progress =
                     completion.toInt().coerceIn(0, 100)
 
+                // Enable available actions
                 btnEdit.isEnabled = true
+                btnAddExpense.isEnabled = true
+                btnViewExpenses.isEnabled = true
             }
     }
 
@@ -193,6 +251,7 @@ class ProjectDetailsActivity : AppCompatActivity() {
     }
 
     private fun showMessage(message: String) {
+
         Toast.makeText(
             this,
             message,
