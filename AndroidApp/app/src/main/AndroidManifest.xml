@@ -21,13 +21,9 @@
             android:windowSoftInputMode="adjustResize">
 
             <intent-filter>
-                <action
-                    android:name="android.intent.action.MAIN" />
-
-                <category
-                    android:name="android.intent.category.LAUNCHER" />
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-
         </activity>
 
         <activity
@@ -69,6 +65,20 @@
 
         <activity
             android:name=".ExpensesActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".InventoryActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".AddMaterialActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".AdjustStockActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 

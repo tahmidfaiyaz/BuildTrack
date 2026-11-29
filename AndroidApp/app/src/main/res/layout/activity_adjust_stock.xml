@@ -1,0 +1,96 @@
+
+
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Adjust Material Stock"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="20dp" />
+
+        <ProgressBar
+            android:id="@+id/progressStockLoading"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal" />
+
+        <TextView
+            android:id="@+id/tvAdjustMaterialName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Loading material..."
+            android:textSize="21sp"
+            android:textStyle="bold"
+            android:layout_marginTop="20dp" />
+
+        <TextView
+            android:id="@+id/tvAdjustCurrentStock"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Available stock: 0"
+            android:textSize="18sp"
+            android:layout_marginTop="12dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Adjustment Type"
+            android:textSize="16sp"
+            android:layout_marginTop="24dp" />
+
+        <Spinner
+            android:id="@+id/spStockAction"
+            android:layout_width="match_parent"
+            android:layout_height="50dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Quantity"
+            android:textSize="16sp"
+            android:layout_marginTop="20dp" />
+
+        <EditText
+            android:id="@+id/etStockAdjustment"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Example: 25"
+            android:inputType="number" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Stock In adds quantity. Stock Out subtracts quantity. Stock cannot become negative."
+            android:textSize="14sp"
+            android:textColor="#666666"
+            android:layout_marginTop="16dp" />
+
+        <Button
+            android:id="@+id/btnApplyStockAdjustment"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Update Stock"
+            android:enabled="false"
+            android:layout_marginTop="32dp" />
+
+        <Button
+            android:id="@+id/btnCancelStockAdjustment"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Cancel"
+            android:layout_marginTop="12dp" />
+
+    </LinearLayout>
+</ScrollView>

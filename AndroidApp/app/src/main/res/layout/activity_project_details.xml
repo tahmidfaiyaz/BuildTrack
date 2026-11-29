@@ -109,6 +109,14 @@
             android:layout_marginTop="12dp" />
 
         <Button
+            android:id="@+id/btnManageMaterials"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Manage Materials"
+            android:enabled="false"
+            android:layout_marginTop="12dp" />
+
+        <Button
             android:id="@+id/btnBackToProjects"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

@@ -1,0 +1,115 @@
+
+
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Add New Material"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="12dp" />
+
+        <TextView
+            android:id="@+id/tvAddMaterialProject"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Loading project..."
+            android:textSize="16sp" />
+
+        <ProgressBar
+            android:id="@+id/progressAddMaterial"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="12dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Material Name"
+            android:textSize="16sp"
+            android:layout_marginTop="20dp" />
+
+        <EditText
+            android:id="@+id/etMaterialName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Example: Cement"
+            android:inputType="textCapWords" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Unit"
+            android:textSize="16sp"
+            android:layout_marginTop="20dp" />
+
+        <Spinner
+            android:id="@+id/spMaterialUnit"
+            android:layout_width="match_parent"
+            android:layout_height="50dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Initial Quantity"
+            android:textSize="16sp"
+            android:layout_marginTop="20dp" />
+
+        <EditText
+            android:id="@+id/etMaterialQuantity"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Example: 100"
+            android:inputType="number" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Minimum Stock Level"
+            android:textSize="16sp"
+            android:layout_marginTop="20dp" />
+
+        <EditText
+            android:id="@+id/etMaterialMinimum"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Example: 20"
+            android:inputType="number" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="The app will warn you when available quantity reaches the minimum stock level."
+            android:textColor="#666666"
+            android:textSize="13sp"
+            android:layout_marginTop="12dp" />
+
+        <Button
+            android:id="@+id/btnSaveMaterial"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Save Material"
+            android:enabled="false"
+            android:layout_marginTop="32dp" />
+
+        <Button
+            android:id="@+id/btnCancelMaterial"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Cancel"
+            android:layout_marginTop="12dp" />
+
+    </LinearLayout>
+</ScrollView>

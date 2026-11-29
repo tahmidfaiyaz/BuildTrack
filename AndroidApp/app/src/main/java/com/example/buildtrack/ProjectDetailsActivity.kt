@@ -33,6 +33,7 @@ class ProjectDetailsActivity : AppCompatActivity() {
     private lateinit var btnEdit: Button
     private lateinit var btnAddExpense: Button
     private lateinit var btnViewExpenses: Button
+    private lateinit var btnManageMaterials: Button
 
     private var projectId = ""
 
@@ -55,7 +56,7 @@ class ProjectDetailsActivity : AppCompatActivity() {
             return
         }
 
-        // Connect XML components
+        // Connect XML elements
         tvName = findViewById(R.id.tvDetailName)
         tvLocation = findViewById(R.id.tvDetailLocation)
         tvBudget = findViewById(R.id.tvDetailBudget)
@@ -69,55 +70,62 @@ class ProjectDetailsActivity : AppCompatActivity() {
         progressCompletion =
             findViewById(R.id.progressCompletion)
 
-        btnEdit =
-            findViewById(R.id.btnEditProject)
+        btnEdit = findViewById(R.id.btnEditProject)
+        btnAddExpense = findViewById(R.id.btnAddExpense)
+        btnViewExpenses = findViewById(R.id.btnViewExpenses)
 
-        btnAddExpense =
-            findViewById(R.id.btnAddExpense)
+        btnManageMaterials =
+            findViewById(R.id.btnManageMaterials)
 
-        btnViewExpenses =
-            findViewById(R.id.btnViewExpenses)
-
-        // Open Edit Project
+        // Edit Project
         btnEdit.setOnClickListener {
 
-            val editIntent = Intent(
+            val intent = Intent(
                 this,
                 EditProjectActivity::class.java
             )
 
-            editIntent.putExtra("projectId", projectId)
-
-            startActivity(editIntent)
+            intent.putExtra("projectId", projectId)
+            startActivity(intent)
         }
 
-        // Open Add Expense
+        // Add Expense
         btnAddExpense.setOnClickListener {
 
-            val expenseIntent = Intent(
+            val intent = Intent(
                 this,
                 AddExpenseActivity::class.java
             )
 
-            expenseIntent.putExtra("projectId", projectId)
-
-            startActivity(expenseIntent)
+            intent.putExtra("projectId", projectId)
+            startActivity(intent)
         }
 
-        // Open Expense Dashboard
+        // View Expense Dashboard
         btnViewExpenses.setOnClickListener {
 
-            val dashboardIntent = Intent(
+            val intent = Intent(
                 this,
                 ExpensesActivity::class.java
             )
 
-            dashboardIntent.putExtra("projectId", projectId)
-
-            startActivity(dashboardIntent)
+            intent.putExtra("projectId", projectId)
+            startActivity(intent)
         }
 
-        // Return to project list
+        // Open Material Inventory
+        btnManageMaterials.setOnClickListener {
+
+            val intent = Intent(
+                this,
+                InventoryActivity::class.java
+            )
+
+            intent.putExtra("projectId", projectId)
+            startActivity(intent)
+        }
+
+        // Return to Projects
         findViewById<Button>(R.id.btnBackToProjects)
             .setOnClickListener {
                 finish()
@@ -134,7 +142,7 @@ class ProjectDetailsActivity : AppCompatActivity() {
         val user = auth.currentUser
 
         if (user == null) {
-            showMessage("Please login first")
+            showMessage("Please log in first")
             finish()
             return
         }
@@ -143,12 +151,12 @@ class ProjectDetailsActivity : AppCompatActivity() {
         btnEdit.isEnabled = false
         btnAddExpense.isEnabled = false
         btnViewExpenses.isEnabled = false
+        btnManageMaterials.isEnabled = false
 
         progressLoading.visibility = View.VISIBLE
 
         projectListener?.remove()
 
-        // Listen for updates to the selected project
         projectListener = db.collection("projects")
             .document(projectId)
             .addSnapshotListener { document, error ->
@@ -160,6 +168,7 @@ class ProjectDetailsActivity : AppCompatActivity() {
                     btnEdit.isEnabled = false
                     btnAddExpense.isEnabled = false
                     btnViewExpenses.isEnabled = false
+                    btnManageMaterials.isEnabled = false
 
                     showMessage(
                         "Unable to load project: ${error.localizedMessage}"
@@ -169,24 +178,17 @@ class ProjectDetailsActivity : AppCompatActivity() {
                 }
 
                 if (document == null || !document.exists()) {
-
                     showMessage("Project not found")
                     finish()
                     return@addSnapshotListener
                 }
 
-                // Verify contractor ownership
-                val ownerId =
-                    document.getString("contractorId")
-
-                if (ownerId != user.uid) {
-
+                if (document.getString("contractorId") != user.uid) {
                     showMessage("Access denied")
                     finish()
                     return@addSnapshotListener
                 }
 
-                // Read project data
                 val name =
                     document.getString("name")
                         ?: "Unnamed Project"
@@ -236,10 +238,11 @@ class ProjectDetailsActivity : AppCompatActivity() {
                 progressCompletion.progress =
                     completion.toInt().coerceIn(0, 100)
 
-                // Enable available actions
+                // Enable all project actions
                 btnEdit.isEnabled = true
                 btnAddExpense.isEnabled = true
                 btnViewExpenses.isEnabled = true
+                btnManageMaterials.isEnabled = true
             }
     }
 
@@ -251,7 +254,6 @@ class ProjectDetailsActivity : AppCompatActivity() {
     }
 
     private fun showMessage(message: String) {
-
         Toast.makeText(
             this,
             message,
