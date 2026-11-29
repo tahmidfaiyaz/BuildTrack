@@ -1,0 +1,132 @@
+
+
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Edit Project"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="20dp"/>
+
+        <ProgressBar
+            android:id="@+id/progressEditLoading"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Project Name"
+            android:layout_marginTop="16dp"/>
+
+        <EditText
+            android:id="@+id/etEditProjectName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Project name"
+            android:inputType="textCapWords"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Project Location"
+            android:layout_marginTop="16dp"/>
+
+        <EditText
+            android:id="@+id/etEditProjectLocation"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Project location"
+            android:inputType="textCapWords"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Total Budget (BDT)"
+            android:layout_marginTop="16dp"/>
+
+        <EditText
+            android:id="@+id/etEditProjectBudget"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Budget"
+            android:inputType="number"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Project Start Date"
+            android:layout_marginTop="16dp"/>
+
+        <Button
+            android:id="@+id/btnEditStartDate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Select Start Date"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Expected End Date"
+            android:layout_marginTop="16dp"/>
+
+        <Button
+            android:id="@+id/btnEditEndDate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Select End Date"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Project Status"
+            android:layout_marginTop="16dp"/>
+
+        <Spinner
+            android:id="@+id/spProjectStatus"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Completion Percentage (0–100)"
+            android:layout_marginTop="16dp"/>
+
+        <EditText
+            android:id="@+id/etProgressPercent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Example: 35"
+            android:inputType="number"/>
+
+        <Button
+            android:id="@+id/btnSaveChanges"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Save Changes"
+            android:enabled="false"
+            android:layout_marginTop="30dp"/>
+
+        <Button
+            android:id="@+id/btnCancelEdit"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Cancel"
+            android:layout_marginTop="10dp"/>
+
+    </LinearLayout>
+</ScrollView>

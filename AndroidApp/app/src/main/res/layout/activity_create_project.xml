@@ -1,0 +1,75 @@
+
+
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Create New Project"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="24dp"/>
+
+        <EditText
+            android:id="@+id/etProjectName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Project Name"
+            android:inputType="textCapWords"/>
+
+        <EditText
+            android:id="@+id/etProjectLocation"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Project Location"
+            android:inputType="textCapWords"
+            android:layout_marginTop="12dp"/>
+
+        <EditText
+            android:id="@+id/etProjectBudget"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Project Budget (BDT)"
+            android:inputType="number"
+            android:layout_marginTop="12dp"/>
+
+        <Button
+            android:id="@+id/btnStartDate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Select Start Date"
+            android:layout_marginTop="20dp"/>
+
+        <Button
+            android:id="@+id/btnEndDate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Select End Date"
+            android:layout_marginTop="8dp"/>
+
+        <Button
+            android:id="@+id/btnSaveProject"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Save Project"
+            android:layout_marginTop="30dp"/>
+
+        <Button
+            android:id="@+id/btnCancelProject"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Cancel"
+            android:layout_marginTop="8dp"/>
+
+    </LinearLayout>
+</ScrollView>

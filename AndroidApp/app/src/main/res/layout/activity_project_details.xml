@@ -1,0 +1,103 @@
+
+
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Project Details"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="24dp"/>
+
+        <ProgressBar
+            android:id="@+id/progressDetailsLoading"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"/>
+
+        <TextView
+            android:id="@+id/tvDetailName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Loading project..."
+            android:textSize="23sp"
+            android:textStyle="bold"
+            android:layout_marginTop="20dp"/>
+
+        <TextView
+            android:id="@+id/tvDetailLocation"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Location:"
+            android:textSize="17sp"
+            android:layout_marginTop="16dp"/>
+
+        <TextView
+            android:id="@+id/tvDetailBudget"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Budget:"
+            android:textSize="17sp"
+            android:layout_marginTop="12dp"/>
+
+        <TextView
+            android:id="@+id/tvDetailDates"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Project Dates:"
+            android:textSize="17sp"
+            android:layout_marginTop="12dp"/>
+
+        <TextView
+            android:id="@+id/tvDetailStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Status:"
+            android:textSize="17sp"
+            android:layout_marginTop="12dp"/>
+
+        <TextView
+            android:id="@+id/tvDetailProgress"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Completion: 0%"
+            android:textSize="17sp"
+            android:layout_marginTop="24dp"/>
+
+        <ProgressBar
+            android:id="@+id/progressCompletion"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="12dp"
+            android:max="100"
+            android:progress="0"
+            android:layout_marginTop="12dp"/>
+
+        <Button
+            android:id="@+id/btnEditProject"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Edit Project"
+            android:enabled="false"
+            android:layout_marginTop="32dp"/>
+
+        <Button
+            android:id="@+id/btnBackToProjects"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Back to My Projects"
+            android:layout_marginTop="12dp"/>
+
+    </LinearLayout>
+</ScrollView>
