@@ -1,127 +1,76 @@
-
-
-<ScrollView
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:fillViewport="true">
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="24dp">
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Project Details"
-            android:textSize="26sp"
-            android:textStyle="bold"
-            android:layout_marginBottom="24dp" />
-
-        <ProgressBar
-            android:id="@+id/progressDetailsLoading"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal" />
-
-        <TextView
-            android:id="@+id/tvDetailName"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Loading project..."
-            android:textSize="23sp"
-            android:textStyle="bold"
-            android:layout_marginTop="20dp" />
-
-        <TextView
-            android:id="@+id/tvDetailLocation"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Location:"
-            android:textSize="17sp"
-            android:layout_marginTop="16dp" />
-
-        <TextView
-            android:id="@+id/tvDetailBudget"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Budget:"
-            android:textSize="17sp"
-            android:layout_marginTop="12dp" />
-
-        <TextView
-            android:id="@+id/tvDetailDates"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Project Dates:"
-            android:textSize="17sp"
-            android:layout_marginTop="12dp" />
-
-        <TextView
-            android:id="@+id/tvDetailStatus"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Status:"
-            android:textSize="17sp"
-            android:layout_marginTop="12dp" />
-
-        <TextView
-            android:id="@+id/tvDetailProgress"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Completion: 0%"
-            android:textSize="17sp"
-            android:layout_marginTop="24dp" />
-
-        <ProgressBar
-            android:id="@+id/progressCompletion"
-            style="?android:attr/progressBarStyleHorizontal"
-            android:layout_width="match_parent"
-            android:layout_height="12dp"
-            android:max="100"
-            android:progress="0"
-            android:layout_marginTop="12dp" />
-
-        <Button
-            android:id="@+id/btnEditProject"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Edit Project"
-            android:enabled="false"
-            android:layout_marginTop="32dp" />
-
-        <Button
-            android:id="@+id/btnAddExpense"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Add Expense"
-            android:enabled="false"
-            android:layout_marginTop="12dp" />
-
-        <Button
-            android:id="@+id/btnViewExpenses"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="View Expenses &amp; Budget"
-            android:enabled="false"
-            android:layout_marginTop="12dp" />
-
-        <Button
-            android:id="@+id/btnManageMaterials"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Manage Materials"
-            android:enabled="false"
-            android:layout_marginTop="12dp" />
-
-        <Button
-            android:id="@+id/btnBackToProjects"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Back to My Projects"
-            android:layout_marginTop="12dp" />
-
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/pr_bg" android:fillViewport="true" android:scrollbars="none">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp" android:paddingBottom="38dp">
+ <FrameLayout android:layout_width="match_parent" android:layout_height="190dp" android:background="@drawable/pr_blueprint">
+   <com.example.buildtrack.ConstructionSketchView android:id="@+id/detailSketchView" android:layout_width="match_parent" android:layout_height="match_parent" />
+   <ImageView android:id="@+id/detailCoverImage" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" android:contentDescription="Construction site cover photo" android:visibility="gone" />
+   <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="top|start" android:layout_margin="14dp" android:background="@drawable/pr_white_chip" android:padding="9dp" android:text="PROJECT WORKSPACE" android:textColor="@color/pr_orange" android:textStyle="bold" android:textSize="11sp" />
+ </FrameLayout>
+ <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/pr_paper_card" android:layout_marginTop="12dp" android:padding="19dp">
+   <ProgressBar android:id="@+id/progressDetailsLoading" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center_horizontal" />
+   <TextView android:id="@+id/tvDetailName" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Loading project..." android:textSize="24sp" android:textColor="@color/pr_ink"
+        android:textStyle="bold"   />
+   <TextView android:id="@+id/tvDetailLocation" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Location:" android:textSize="13sp" android:textColor="@color/pr_muted"
+         android:layout_marginTop="5dp"  />
+   <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="14dp">
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+      <TextView  android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="TOTAL BUDGET" android:textSize="11sp" android:textColor="@color/pr_muted"
+        android:textStyle="bold"   />
+      <TextView android:id="@+id/tvDetailBudget" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Budget:" android:textSize="17sp" android:textColor="@color/pr_ink"
+        android:textStyle="bold" android:layout_marginTop="4dp"  />
     </LinearLayout>
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+      <TextView  android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="PROJECT STATUS" android:textSize="11sp" android:textColor="@color/pr_muted"
+        android:textStyle="bold"   />
+      <TextView android:id="@+id/tvDetailStatus" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Status:" android:textSize="15sp" android:textColor="@color/pr_orange"
+        android:textStyle="bold" android:layout_marginTop="4dp"  />
+    </LinearLayout>
+   </LinearLayout>
+   <TextView android:id="@+id/tvDetailDates" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Project Dates:" android:textSize="12sp" android:textColor="@color/pr_muted"
+         android:layout_marginTop="15dp"  />
+   <TextView android:id="@+id/tvDetailProgress" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Completion: 0%" android:textSize="14sp" android:textColor="@color/pr_orange"
+        android:textStyle="bold" android:layout_marginTop="13dp"  />
+   <ProgressBar android:id="@+id/progressCompletion" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="9dp" android:max="100" android:progress="0" android:progressDrawable="@drawable/pr_progress" android:layout_marginTop="9dp" />
+ </LinearLayout>
+ <Button android:id="@+id/btnIntelligence" android:layout_width="match_parent" android:layout_height="58dp" android:text="Project health &amp; intelligence" android:enabled="false" android:layout_marginTop="12dp" />
+ <Button android:id="@+id/btnMilestones" android:layout_width="match_parent" android:layout_height="52dp" android:text="Construction milestone timeline" android:enabled="false" android:tag="premium-secondary" android:layout_marginTop="7dp" />
+ <TextView  android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Budget &amp; materials" android:textSize="19sp" android:textColor="@color/pr_ink"
+        android:textStyle="bold" android:layout_marginTop="20dp"  /><TextView  android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Manage money, stock and purchases." android:textSize="12sp" android:textColor="@color/pr_muted"
+         android:layout_marginTop="3dp"  /><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="9dp"><Button android:id="@+id/btnViewExpenses" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:minHeight="64dp" android:padding="8dp" android:text="Expenses &amp; budget" android:tag="premium-secondary" android:layout_marginEnd="5dp" /><Button android:id="@+id/btnAddExpense" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:minHeight="64dp" android:padding="8dp" android:text="+ Record expense" android:tag="premium-secondary" android:layout_marginStart="5dp" /></LinearLayout><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="9dp"><Button android:id="@+id/btnManageMaterials" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:minHeight="64dp" android:padding="8dp" android:text="Smart inventory" android:tag="premium-secondary" android:layout_marginEnd="5dp" /><Button android:id="@+id/btnSuppliers" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:minHeight="64dp" android:padding="8dp" android:text="Suppliers &amp; purchases" android:tag="premium-secondary" android:layout_marginStart="5dp" /></LinearLayout>
+ <TextView  android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Site progress" android:textSize="19sp" android:textColor="@color/pr_ink"
+        android:textStyle="bold" android:layout_marginTop="20dp"  /><TextView  android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Capture each construction milestone." android:textSize="12sp" android:textColor="@color/pr_muted"
+         android:layout_marginTop="3dp"  /><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="9dp"><Button android:id="@+id/btnSitePhotos" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:minHeight="64dp" android:padding="8dp" android:text="Site photo gallery" android:tag="premium-secondary" android:layout_marginEnd="5dp" /><Button android:id="@+id/btnProgress" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:minHeight="64dp" android:padding="8dp" android:text="Progress &amp; notes" android:tag="premium-secondary" android:layout_marginStart="5dp" /></LinearLayout><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="9dp"><Button android:id="@+id/btnTasks" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:minHeight="64dp" android:padding="8dp" android:text="Project tasks" android:tag="premium-secondary" android:layout_marginEnd="5dp" /><Button android:id="@+id/btnReports" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:minHeight="64dp" android:padding="8dp" android:text="Reports &amp; analytics" android:tag="premium-secondary" android:layout_marginStart="5dp" /></LinearLayout>
+ <TextView  android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="People &amp; operations" android:textSize="19sp" android:textColor="@color/pr_ink"
+        android:textStyle="bold" android:layout_marginTop="20dp"  /><TextView  android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Your workforce and daily activities." android:textSize="12sp" android:textColor="@color/pr_muted"
+         android:layout_marginTop="3dp"  /><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="9dp"><Button android:id="@+id/btnWorkers" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:minHeight="64dp" android:padding="8dp" android:text="Workers &amp; attendance" android:tag="premium-secondary" android:layout_marginEnd="5dp" /><Button android:id="@+id/btnPayroll" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:minHeight="64dp" android:padding="8dp" android:text="Payroll &amp; payments" android:tag="premium-secondary" android:layout_marginStart="5dp" /></LinearLayout><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="9dp"><Button android:id="@+id/btnInviteStaff" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:minHeight="64dp" android:padding="8dp" android:text="Invite team member" android:tag="premium-secondary" android:layout_marginEnd="5dp" /><Button android:id="@+id/btnAlerts" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:minHeight="64dp" android:padding="8dp" android:text="Project alerts" android:tag="premium-secondary" android:layout_marginStart="5dp" /></LinearLayout>
+ <TextView  android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Manage project" android:textSize="19sp" android:textColor="@color/pr_ink"
+        android:textStyle="bold" android:layout_marginTop="21dp"  />
+ <Button android:id="@+id/btnEditProject" android:layout_width="match_parent" android:layout_height="52dp"
+        android:text="Edit project details" android:textAllCaps="false" android:textStyle="bold" android:textSize="14sp"
+        android:background="@drawable/pr_button"
+        android:backgroundTint="@null" android:textColor="@color/white" android:layout_marginTop="10dp" />
+ <Button android:id="@+id/btnArchiveProject" android:layout_width="match_parent" android:layout_height="52dp"
+        android:text="Archive project" android:textAllCaps="false" android:textStyle="bold" android:textSize="14sp"
+        android:background="@drawable/pr_button_light" android:tag="premium-secondary"
+        android:backgroundTint="@null" android:textColor="@color/pr_orange" android:layout_marginTop="8dp" />
+ <Button android:id="@+id/btnBackToProjects" android:layout_width="match_parent" android:layout_height="52dp"
+        android:text="Back to projects" android:textAllCaps="false" android:textStyle="bold" android:textSize="14sp"
+        android:background="@drawable/pr_button_light" android:tag="premium-secondary"
+        android:backgroundTint="@null" android:textColor="@color/pr_orange" android:layout_marginTop="8dp" />
+</LinearLayout>
 </ScrollView>

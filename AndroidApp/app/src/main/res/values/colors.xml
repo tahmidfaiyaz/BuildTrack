@@ -2,4 +2,12 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="bt_bg">#F4F7F9</color>
+    <color name="bt_navy">#11263A</color>
+    <color name="bt_text">#263C4D</color>
+    <color name="bt_muted">#617384</color>
+    <color name="bt_green">#167A67</color>
+    <color name="bt_soft_green">#E3F4EC</color>
+    <color name="bt_amber">#E9A647</color>
+    <color name="bt_line">#DFE7ED</color>
 </resources>

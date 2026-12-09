@@ -12,6 +12,7 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
 
         setContentView(R.layout.activity_main)
+        PremiumUi.decorate(this)
 
         val btnOpenRegister =
             findViewById<Button>(R.id.btnOpenRegister)
@@ -24,6 +25,10 @@ class MainActivity : AppCompatActivity() {
             )
 
             startActivity(intent)
+        }
+
+        findViewById<Button>(R.id.btnJoinTeam).setOnClickListener {
+            startActivity(Intent(this, JoinTeamActivity::class.java))
         }
 
         findViewById<Button>(R.id.btnOpenLogin)

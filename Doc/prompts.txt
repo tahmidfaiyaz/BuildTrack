@@ -1,93 +1,32 @@
-============================================================
-                  BUILDTRACK - AI PROMPT LOG
-============================================================
-Course: CSE489 - Mobile Application Development
-Project: BuildTrack
-AI tool: ChatGPT
-Coverage: Milestone 1 planning and selected Milestone 2 development
+BUILDTRACK — AI PROMPT HISTORY (SELECTED DIRECT REQUESTS)
 
-This log contains known user prompts from project conversations. Many
-were accompanied by code, screenshots, or faculty instructions. Long
-code pastes and image attachments are described rather than reproduced.
-Do not claim this is an exhaustive transcript. Add any missing prompts
-from other sessions or tools before final submission.
+The following are exact or near-exact user prompts from this development conversation.
+This log is not exhaustive. Add prompts from other chats and any subsequent AI use.
 
-============================================================
-MILESTONE 1 - PLANNING AND DESIGN (original prompt log)
-============================================================
-01. "Guide me" [faculty project idea submission screenshot]
-02. "the couse is about andriod app development"
-03. "can you give me some more links"
-04. "how hard this type of projects would be"
-05. "can you give me some links from upwork or any other sources"
-06. "can you short list few more from freelancer"
-07. "Can you give titles for these two projects
-Contractor Expense Tracker App and Parking Lot Management App"
-08. "can you give me some more topic, my faculty said the features were only few"
-09. "for the contractor project can you give me the feature list"
-10. "can you list out 10-15 features"
-11. "for the parking app can you also list 10-15 features"
-12. "my faculty approved BuildTrack. Now guide me"
-13. "I want to use kotlin and this is an individual project. My faculty asked for schema and wireframe in the next lab"
-14. "I am not sure, but if we use firebase/firestore database schema, then how we can present it. Can you make that in dbdiagram.io"
-15. "I cannot download the .dbml file"
-16. "yes now I can see the diagram. You have carefully created it, right? I mean the tables? If you are confident, then we can move to wireframe part"
-17. "how about adding arrows, which is going to show how pages are transitioned, I mean which button takes to which page"
-18. "both options"
-19. "I cannot download any files. It says failed to download"
-20. "one update, I asked my faculty about this. Do we need to change anything?" [faculty screenshot]
-21. "quick help, our faculty instructed these, for milestone 1, how should I submit" [milestone screenshot]
-22. "prepare AI_Declaration and prompts file" [declaration template]
+- "my faculty approved BuildTrack. Now guide me"
+- "I want to use kotlin and this is an individual project. My faculty asked for schema and wireframe in the next lab"
+- "prepare AI_Declaration and prompts file"
+- "next time give me the full codes, instead of giving small portions and telling to modify it, that would be better"
+- "BuildTrack Stage 2 View Projects is working. My contractor can see projects from Firestore in RecyclerView. Teach me Stage 3 Project Details and Edit Project using complete Kotlin and XML files."
+- "Start BuildTrack Expense Management Stage 1. Guide me step by step with complete Kotlin and XML files, Firestore rules, and testing instructions. Keep it compatible with our existing project management screens."
+- "BuildTrack Expense Management Stage 1 is working. I can add expenses to individual construction projects and verify them in Firestore. Teach me Stage 2: view expense history, total spending and remaining project budget, with complete Kotlin/XML files and testing instructions."
+- "BuildTrack Expense Management Stage 2 is working. Expense history, total spending, and remaining budget display correctly. Guide me through the next highest-priority Milestone 2 feature, Material Inventory Management, using complete Kotlin and XML files."
+- "BuildTrack Material Inventory is working. Adding materials, Stock In, Stock Out, low-stock warnings, and Firestore updates all pass. Help me prepare and verify my complete Milestone 2 submission, including GitHub, documentation, and the demonstration video."
+- "how long it might take to complete the full project?"
+- "can you make the whole app?"
+- "when you can implement all the features"
+- "okay give me the submission ready file, I will test it"
 
-============================================================
-MILESTONE 2 - IMPLEMENTATION AND TESTING
-============================================================
+AI outputs include the original app feature walkthroughs, expanded contractor module code,
+Firestore rules, a role-based invitation extension, and the candidate submission package.
+Do not present these sources as entirely authored without AI assistance.
 
-The following are verbatim or minimally formatted user prompts from
-known conversations; some included full pasted Kotlin source or images.
 
-23. "next time give me the full codes, instead of giving small portions and telling to modify it, that would be better" [followed by ContractorDashboardActivity.kt code]
-24. [Provided complete CreateProjectActivity.kt and requested troubleshooting of returning to the dashboard after project save.]
-25. "yes it's working"
-26. "BuildTrack Stage 2 View Projects is working. My contractor can see projects from Firestore in RecyclerView. Teach me Stage 3 Project Details and Edit Project using complete Kotlin and XML files."
-27. "stage 3 done, now should I make a git push?"
-28. "my git ignore contains these" [followed by .gitignore contents]
-29. "directly inside AndriodApp"
-30. "I already push it, now what should I do"
-31. "no, I mean i made the previous push without modifying it"
-32. [Shared PowerShell screenshot showing tracked AndroidApp/.idea files.]
-33. "done"
-34. "Start BuildTrack Expense Management Stage 1. Guide me step by step with complete Kotlin and XML files, Firestore rules, and testing instructions. Keep it compatible with our existing project management screens."
-35. "BuildTrack Expense Management Stage 1 is working. I can add expenses to individual construction projects and verify them in Firestore. Teach me Stage 2: view expense history, total spending and remaining project budget, with complete Kotlin/XML files and testing instructions."
-36. "BuildTrack Expense Management Stage 2 is working. Expense history, total spending, and remaining budget display correctly. Guide me through the next highest-priority Milestone 2 feature, Material Inventory Management, using complete Kotlin and XML files."
-37. "BuildTrack Material Inventory is working. Adding materials, Stock In, Stock Out, low-stock warnings, and Firestore updates all pass. Help me prepare and verify my complete Milestone 2 submission, including GitHub, documentation, and the demonstration video."
+[2026-12-08] User requested full BuildTrack project upgrade incorporating: modern contractor dashboard; daily planned material usage and simulated day-by-day stock depletion with low-stock notification; a project site photo gallery without Firebase Cloud Storage billing; preserve original Kotlin/XML/Firebase modules and supply complete ZIP.
 
-Other known milestone development help (supplement with exact prompts
-from earlier chats if needed):
-- Gradle/Firebase Kotlin metadata version conflict and resolution.
-- RegisterActivity and LoginActivity creation and testing.
-- Firebase Authentication and user-profile Firestore integration.
-- Contractor Dashboard implementation and navigation.
-- CreateProjectActivity, RecyclerView project list, project editing.
-- Firestore Security Rules and ownership checks.
-- Real-time expense listings and spending calculation.
-- Material stock transaction handling and input validation.
-
-============================================================
-FILES / AREAS WHERE AI ASSISTANCE WAS SUBSTANTIAL
-============================================================
-- AndroidApp/app/src/main/java/com/example/buildtrack/
-  MainActivity.kt, RegisterActivity.kt, LoginActivity.kt,
-  ContractorDashboardActivity.kt, CreateProjectActivity.kt,
-  Project.kt, ProjectsActivity.kt, ProjectAdapter.kt,
-  ProjectDetailsActivity.kt, EditProjectActivity.kt,
-  AddExpenseActivity.kt, Expense.kt, ExpensesActivity.kt,
-  ExpenseAdapter.kt, Material.kt, MaterialAdapter.kt,
-  InventoryActivity.kt, AddMaterialActivity.kt, AdjustStockActivity.kt.
-- AndroidApp/app/src/main/res/layout/ (corresponding XML files).
-- Firestore Security Rules for users/projects/expenses/materials.
-- Schema/, Wireframes/, README.md, and Doc/ documentation.
-
-The above listing describes AI assistance; check actual repository file
-names and remove any file not present in your final submitted version.
-============================================================
+Additional direct requests during final development (selected, not exhaustive):
+- "can you give me the full redesign version just keep the login page and registration page same"
+- "how should we improve it?"
+- "okay now add all these, as my project carries a lot of marks, it needs to be impressive"
+- "can you give me the code here so I can just copy paste" (SitePhotoStore.kt correction)
+- "is it possible for you to push the updated version?"

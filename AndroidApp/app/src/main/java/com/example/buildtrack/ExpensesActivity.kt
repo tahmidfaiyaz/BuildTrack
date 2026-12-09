@@ -49,6 +49,7 @@ class ExpensesActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
 
         setContentView(R.layout.activity_expenses)
+        PremiumUi.decorate(this)
 
         auth = FirebaseAuth.getInstance()
         db = FirebaseFirestore.getInstance()
@@ -265,7 +266,9 @@ class ExpensesActivity : AppCompatActivity() {
 
                         createdAtSeconds =
                             document.getTimestamp("createdAt")
-                                ?.seconds ?: 0L
+                                ?.seconds ?: 0L,
+                        receiptImageBase64 =
+                            document.getString("receiptImageBase64") ?: ""
                     )
 
                 }.sortedWith(

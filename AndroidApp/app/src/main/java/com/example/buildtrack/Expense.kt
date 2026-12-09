@@ -8,5 +8,6 @@ data class Expense(
     val description: String,
     val amount: Long,
     val expenseDate: String,
-    val createdAtSeconds: Long
+    val createdAtSeconds: Long,
+    val receiptImageBase64: String = ""
 )

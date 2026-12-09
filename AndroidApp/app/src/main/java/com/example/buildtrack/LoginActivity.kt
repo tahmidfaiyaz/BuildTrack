@@ -104,12 +104,15 @@ class LoginActivity : AppCompatActivity() {
                             startActivity(intent)
                             finish()
 
+                        } else if (role == "supervisor" || role == "worker") {
+                            val destination = Intent(this, TeamDashboardActivity::class.java)
+                            destination.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                            startActivity(destination)
+                            finish()
                         } else {
                             auth.signOut()
                             btnLogin.isEnabled = true
-                            showMessage(
-                                "Contractor profile not found"
-                            )
+                            showMessage("A valid BuildTrack profile was not found")
                         }
                     }
                     .addOnFailureListener { error ->

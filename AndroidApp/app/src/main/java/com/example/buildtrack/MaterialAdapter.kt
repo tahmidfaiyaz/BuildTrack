@@ -1,103 +1,57 @@
-
 package com.example.buildtrack
 
 import android.graphics.Color
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Button
 import android.widget.TextView
+import android.widget.ProgressBar
 import androidx.recyclerview.widget.RecyclerView
-import java.text.NumberFormat
-import java.util.Locale
 
 class MaterialAdapter(
-    private val onMaterialClick: (Material) -> Unit
-) : RecyclerView.Adapter<MaterialAdapter.MaterialViewHolder>() {
-
+    private val onMaterialClick: (Material) -> Unit,
+    private val onUsageClick: (Material) -> Unit
+) : RecyclerView.Adapter<MaterialAdapter.Holder>() {
     private val materials = mutableListOf<Material>()
-
-    class MaterialViewHolder(itemView: View) :
-        RecyclerView.ViewHolder(itemView) {
-
-        val tvName: TextView =
-            itemView.findViewById(R.id.tvMaterialName)
-
-        val tvQuantity: TextView =
-            itemView.findViewById(R.id.tvMaterialQuantity)
-
-        val tvMinimum: TextView =
-            itemView.findViewById(R.id.tvMaterialMinimum)
-
-        val tvStatus: TextView =
-            itemView.findViewById(R.id.tvMaterialStockStatus)
+    class Holder(view: View) : RecyclerView.ViewHolder(view) {
+        val name: TextView = view.findViewById(R.id.tvMaterialName)
+        val quantity: TextView = view.findViewById(R.id.tvMaterialQuantity)
+        val minimum: TextView = view.findViewById(R.id.tvMaterialMinimum)
+        val status: TextView = view.findViewById(R.id.tvMaterialStockStatus)
+        val forecast: TextView = view.findViewById(R.id.tvMaterialForecast)
+        val usage: Button = view.findViewById(R.id.btnMaterialSmartUsage)
+        val stockBar: ProgressBar = view.findViewById(R.id.materialStockBar)
     }
-
-    override fun onCreateViewHolder(
-        parent: ViewGroup,
-        viewType: Int
-    ): MaterialViewHolder {
-
-        val view = LayoutInflater.from(parent.context)
-            .inflate(R.layout.item_material, parent, false)
-
-        return MaterialViewHolder(view)
-    }
-
-    override fun onBindViewHolder(
-        holder: MaterialViewHolder,
-        position: Int
-    ) {
-
-        val material = materials[position]
-
-        val formatter =
-            NumberFormat.getNumberInstance(Locale("en", "IN"))
-
-        holder.tvName.text = material.name
-
-        holder.tvQuantity.text =
-            "Available: ${formatter.format(material.quantity)} ${material.unit}"
-
-        holder.tvMinimum.text =
-            "Minimum stock: ${formatter.format(material.minimumStock)} ${material.unit}"
-
-        // Determine stock status
-        when {
-            material.quantity == 0L -> {
-                holder.tvStatus.text = "Out of Stock"
-                holder.tvStatus.setTextColor(
-                    Color.parseColor("#B42318")
-                )
-            }
-
-            material.quantity <= material.minimumStock -> {
-                holder.tvStatus.text = "Low Stock"
-                holder.tvStatus.setTextColor(
-                    Color.parseColor("#B45309")
-                )
-            }
-
-            else -> {
-                holder.tvStatus.text = "In Stock"
-                holder.tvStatus.setTextColor(
-                    Color.parseColor("#166534")
-                )
-            }
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder =
+        Holder(LayoutInflater.from(parent.context).inflate(R.layout.item_material, parent, false))
+    override fun onBindViewHolder(holder: Holder, position: Int) {
+        val m = materials[position]
+        holder.name.text = m.name
+        holder.quantity.text = "${m.quantity} ${m.unit} available"
+        holder.minimum.text = "Minimum ${m.minimumStock} • Planned use ${m.dailyUsage}/day"
+        val range = maxOf(m.minimumStock.coerceAtMost(Long.MAX_VALUE / 2) * 2, m.quantity, 1L)
+        holder.stockBar.progress = (m.quantity * 100.0 / range).toInt().coerceIn(0,100)
+        PremiumUi.styleButton(holder.usage)
+        holder.status.text = when {
+            m.quantity == 0L -> "OUT OF STOCK"
+            m.quantity <= m.minimumStock -> "LOW STOCK"
+            else -> "IN STOCK"
         }
-
-        // Open stock adjustment screen
-        holder.itemView.setOnClickListener {
-            onMaterialClick(material)
+        holder.status.setTextColor(Color.parseColor(when {
+            m.quantity == 0L -> "#B42318"
+            m.quantity <= m.minimumStock -> "#B45309"
+            else -> "#166534"
+        }))
+        val days = StockMath.daysUntilMinimum(m.quantity, m.minimumStock, m.dailyUsage)
+        holder.forecast.text = when {
+            days == null -> "Set daily usage for a stock forecast"
+            days == 0L -> "Minimum level reached • Reorder recommended"
+            else -> "Estimated $days day(s) until minimum • Reorder ${StockMath.reorderQuantity(m.quantity, m.dailyUsage)} for 7 days"
         }
+        holder.itemView.setOnClickListener { onMaterialClick(m) }
+        holder.usage.setOnClickListener { onUsageClick(m) }
     }
-
-    override fun getItemCount(): Int {
-        return materials.size
-    }
-
-    fun updateMaterials(newMaterials: List<Material>) {
-        materials.clear()
-        materials.addAll(newMaterials)
-        notifyDataSetChanged()
-    }
+    override fun getItemCount(): Int = materials.size
+    fun updateMaterials(list: List<Material>) { materials.clear(); materials.addAll(list); notifyDataSetChanged() }
 }

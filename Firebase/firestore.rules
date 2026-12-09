@@ -1,0 +1,401 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signed() {
+      return request.auth != null;
+    }
+
+    function contractor() {
+      return signed()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == "contractor";
+    }
+
+    function profile() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function teamAccess(pid) {
+      return signed()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && profile().role in ['supervisor','worker']
+        && profile().projectId == pid
+        && exists(/databases/$(database)/documents/projects/$(pid))
+        && get(/databases/$(database)/documents/projects/$(pid)).data.contractorId == profile().contractorId;
+    }
+
+    function supervisorAccess(pid) {
+      return teamAccess(pid)
+        && profile().role == 'supervisor'
+        && get(/databases/$(database)/documents/projects/$(pid)).data.status != 'Archived';
+    }
+
+    function teamRead() {
+      return signed() && (
+        resource.data.contractorId == request.auth.uid
+        || (teamAccess(resource.data.projectId)
+          && resource.data.contractorId == profile().contractorId)
+      );
+    }
+
+    function ownsProject(pid) {
+      return signed()
+        && exists(/databases/$(database)/documents/projects/$(pid))
+        && get(/databases/$(database)/documents/projects/$(pid)).data.contractorId == request.auth.uid
+        && get(/databases/$(database)/documents/projects/$(pid)).data.status != 'Archived';
+    }
+
+    function ownsWorker(wid, pid) {
+      return signed()
+        && exists(/databases/$(database)/documents/workers/$(wid))
+        && get(/databases/$(database)/documents/workers/$(wid)).data.contractorId == request.auth.uid
+        && get(/databases/$(database)/documents/workers/$(wid)).data.projectId == pid;
+    }
+
+    function childOwnerCreate() {
+      return contractor()
+        && request.resource.data.projectId is string
+        && request.resource.data.projectId.size() > 0
+        && request.resource.data.contractorId == request.auth.uid
+        && ownsProject(request.resource.data.projectId)
+        && request.resource.data.createdAt == request.time;
+    }
+
+    function readOwner() {
+      return signed() && resource.data.contractorId == request.auth.uid;
+    }
+
+    match /users/{userId} {
+      allow get: if signed() && request.auth.uid == userId;
+      // The original contractor signup is preserved.
+      allow create: if signed() && request.auth.uid == userId
+        && request.resource.data.keys().hasAll(['uid','fullName','email','role','createdAt'])
+        && request.resource.data.uid == userId
+        && request.resource.data.fullName is string
+        && request.resource.data.fullName.size() > 0
+        && request.resource.data.email is string
+        && request.resource.data.createdAt == request.time
+        && (
+          (request.resource.data.role == 'contractor'
+            && request.resource.data.keys().hasOnly(['uid','fullName','email','role','createdAt']))
+          ||
+          (request.resource.data.role in ['supervisor','worker']
+            && request.resource.data.keys().hasAll([
+              'uid','fullName','email','role','projectId','contractorId','workerId','inviteId','createdAt'
+            ])
+            && request.resource.data.keys().hasOnly([
+              'uid','fullName','email','role','projectId','contractorId','workerId','inviteId','createdAt'
+            ])
+            && request.resource.data.inviteId is string
+            && exists(/databases/$(database)/documents/invites/$(request.resource.data.inviteId))
+            && getAfter(/databases/$(database)/documents/invites/$(request.resource.data.inviteId)).data.status == 'Used'
+            && getAfter(/databases/$(database)/documents/invites/$(request.resource.data.inviteId)).data.claimedBy == userId
+            && getAfter(/databases/$(database)/documents/invites/$(request.resource.data.inviteId)).data.projectId == request.resource.data.projectId
+            && getAfter(/databases/$(database)/documents/invites/$(request.resource.data.inviteId)).data.contractorId == request.resource.data.contractorId
+            && getAfter(/databases/$(database)/documents/invites/$(request.resource.data.inviteId)).data.workerId == request.resource.data.workerId
+            && getAfter(/databases/$(database)/documents/invites/$(request.resource.data.inviteId)).data.role == request.resource.data.role
+          )
+        );
+      allow list, update, delete: if false;
+    }
+
+    match /invites/{inviteId} {
+      allow create: if contractor()
+        && request.resource.data.keys().hasAll(['projectId','contractorId','role','workerId','status','createdAt'])
+        && request.resource.data.keys().hasOnly(['projectId','contractorId','role','workerId','status','createdAt'])
+        && request.resource.data.contractorId == request.auth.uid
+        && ownsProject(request.resource.data.projectId)
+        && request.resource.data.role in ['supervisor','worker']
+        && request.resource.data.workerId is string
+        && (request.resource.data.role == 'supervisor'
+          ? request.resource.data.workerId == ''
+          : ownsWorker(request.resource.data.workerId,request.resource.data.projectId))
+        && request.resource.data.status == 'Open'
+        && request.resource.data.createdAt == request.time;
+      // A signed-in user can inspect a specific unguessable invitation code;
+      // collection-wide listing is forbidden.
+      allow get: if signed()
+        && (resource.data.status == 'Open' || resource.data.contractorId == request.auth.uid);
+      allow list: if false;
+      // Claiming requires an atomic batch with the matching user profile.
+      allow update: if signed()
+        && resource.data.status == 'Open'
+        && request.resource.data.status == 'Used'
+        && request.resource.data.claimedBy == request.auth.uid
+        && request.resource.data.claimedAt == request.time
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','claimedBy','claimedAt'])
+        && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.inviteId == inviteId
+        && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == resource.data.role;
+      allow delete: if false;
+    }
+
+    match /projects/{projectId} {
+      allow create: if contractor()
+        && request.resource.data.contractorId == request.auth.uid
+        && request.resource.data.keys().hasAll(['name','location','budget','startDate','endDate','status','completionPercent','contractorId','createdAt'])
+        && request.resource.data.keys().hasOnly(['name','location','budget','startDate','endDate','status','completionPercent','contractorId','createdAt'])
+        && request.resource.data.name is string && request.resource.data.name.size() > 0
+        && request.resource.data.location is string && request.resource.data.location.size() > 0
+        && request.resource.data.budget is int && request.resource.data.budget > 0
+        && request.resource.data.startDate is string && request.resource.data.endDate is string
+        && request.resource.data.status == 'Planned'
+        && request.resource.data.completionPercent == 0
+        && request.resource.data.createdAt == request.time;
+      allow get: if readOwner() || teamAccess(projectId);
+      allow list: if readOwner();
+      allow update: if (supervisorAccess(projectId)
+        && request.resource.data.contractorId == resource.data.contractorId
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['completionPercent','updatedAt'])
+        && request.resource.data.completionPercent is int
+        && request.resource.data.completionPercent >= 0
+        && request.resource.data.completionPercent <= 100
+        && request.resource.data.updatedAt == request.time)
+        || (contractor() && readOwner()
+        && request.resource.data.contractorId == resource.data.contractorId
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','location','budget','startDate','endDate','status','completionPercent','updatedAt'])
+        && request.resource.data.keys().hasAll(['name','location','budget','startDate','endDate','status','completionPercent','contractorId','createdAt','updatedAt'])
+        && request.resource.data.keys().hasOnly(['name','location','budget','startDate','endDate','status','completionPercent','contractorId','createdAt','updatedAt'])
+        && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 100
+        && request.resource.data.location is string && request.resource.data.location.size() > 0 && request.resource.data.location.size() <= 200
+        && request.resource.data.budget is int && request.resource.data.budget > 0
+        && request.resource.data.startDate is string && request.resource.data.endDate is string
+        && request.resource.data.status in ['Planned','Ongoing','Delayed','Completed','Archived']
+        && request.resource.data.completionPercent is int
+        && request.resource.data.completionPercent >= 0 && request.resource.data.completionPercent <= 100
+        && request.resource.data.updatedAt == request.time);
+      allow delete: if false;
+    }
+
+    match /expenses/{expenseId} {
+      allow create: if childOwnerCreate()
+        && request.resource.data.keys().hasAll(['projectId','contractorId','category','description','amount','expenseDate','createdAt'])
+        && request.resource.data.keys().hasOnly(['projectId','contractorId','category','description','amount','expenseDate','createdAt','receiptImageBase64'])
+        && request.resource.data.category in ['Materials','Labor','Equipment','Transport','Other']
+        && request.resource.data.description is string && request.resource.data.description.size() > 0 && request.resource.data.description.size() <= 200
+        && request.resource.data.amount is int && request.resource.data.amount > 0
+        && request.resource.data.expenseDate is string && request.resource.data.expenseDate.size() == 10
+        && (!('receiptImageBase64' in request.resource.data) || (request.resource.data.receiptImageBase64 is string && request.resource.data.receiptImageBase64.size() <= 180000));
+      allow get, list: if readOwner();
+      allow update, delete: if false;
+    }
+
+    match /materials/{materialId} {
+      // Legacy materials without dailyUsage/simulationDay remain readable and editable.
+      allow create: if childOwnerCreate()
+        && request.resource.data.keys().hasAll(['projectId','contractorId','name','unit','quantity','minimumStock','createdAt','updatedAt'])
+        && request.resource.data.keys().hasOnly(['projectId','contractorId','name','unit','quantity','minimumStock','dailyUsage','simulationDay','leadTimeDays','coverageDays','createdAt','updatedAt'])
+        && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 100
+        && request.resource.data.unit in ['Bags','Kg','Pieces','Liters','Tons','Cubic meters','Bundles']
+        && request.resource.data.quantity is int && request.resource.data.quantity >= 0
+        && request.resource.data.minimumStock is int && request.resource.data.minimumStock >= 0
+        && (!('dailyUsage' in request.resource.data) ||
+            (request.resource.data.dailyUsage is int && request.resource.data.dailyUsage >= 0))
+        && (!('simulationDay' in request.resource.data) ||
+            (request.resource.data.simulationDay is int && request.resource.data.simulationDay >= 0))
+        && (!('leadTimeDays' in request.resource.data) || (request.resource.data.leadTimeDays is int && request.resource.data.leadTimeDays >= 0 && request.resource.data.leadTimeDays <= 365))
+        && (!('coverageDays' in request.resource.data) || (request.resource.data.coverageDays is int && request.resource.data.coverageDays >= 1 && request.resource.data.coverageDays <= 365))
+        && request.resource.data.updatedAt == request.time;
+      allow get, list: if readOwner();
+      allow update: if contractor() && readOwner()
+        && request.resource.data.diff(resource.data).affectedKeys()
+           .hasOnly(['quantity','minimumStock','dailyUsage','simulationDay','leadTimeDays','coverageDays','updatedAt'])
+        && request.resource.data.keys()
+           .hasOnly(['projectId','contractorId','name','unit','quantity','minimumStock','dailyUsage','simulationDay','leadTimeDays','coverageDays','createdAt','updatedAt'])
+        && request.resource.data.quantity is int && request.resource.data.quantity >= 0
+        && request.resource.data.minimumStock is int && request.resource.data.minimumStock >= 0
+        && (!('dailyUsage' in request.resource.data) ||
+            (request.resource.data.dailyUsage is int && request.resource.data.dailyUsage >= 0))
+        && (!('simulationDay' in request.resource.data) ||
+            (request.resource.data.simulationDay is int && request.resource.data.simulationDay >= 0))
+        && (!('leadTimeDays' in request.resource.data) || (request.resource.data.leadTimeDays is int && request.resource.data.leadTimeDays >= 0 && request.resource.data.leadTimeDays <= 365))
+        && (!('coverageDays' in request.resource.data) || (request.resource.data.coverageDays is int && request.resource.data.coverageDays >= 1 && request.resource.data.coverageDays <= 365))
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if false;
+    }
+
+    // Contractor-owned milestone planning records. Legacy projects need no migration.
+    match /milestones/{milestoneId} {
+      function validMilestone() {
+        return request.resource.data.keys().hasAll(['projectId','contractorId','title','stage','weight','plannedDate','status','actualDate','createdAt','updatedAt'])
+          && request.resource.data.keys().hasOnly(['projectId','contractorId','title','stage','weight','plannedDate','status','actualDate','createdAt','updatedAt'])
+          && request.resource.data.title is string && request.resource.data.title.size() > 0 && request.resource.data.title.size() <= 100
+          && request.resource.data.stage in ['Foundation','Structure','Brickwork','Electrical','Finishing','Other']
+          && request.resource.data.weight is int && request.resource.data.weight >= 1 && request.resource.data.weight <= 100
+          && request.resource.data.plannedDate is string && request.resource.data.plannedDate.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+          && ((request.resource.data.status == 'Pending' && request.resource.data.actualDate == '') ||
+              (request.resource.data.status == 'Completed' && request.resource.data.actualDate is string && request.resource.data.actualDate.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')))
+          && request.resource.data.updatedAt == request.time;
+      }
+      allow get, list: if readOwner();
+      allow create: if childOwnerCreate() && validMilestone() && request.resource.data.status == 'Pending';
+      allow update: if contractor() && readOwner() && ownsProject(resource.data.projectId)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['title','stage','weight','plannedDate','status','actualDate','updatedAt']) && validMilestone();
+      allow delete: if false;
+    }
+
+    match /workers/{workerId} {
+      allow create: if childOwnerCreate()
+        && request.resource.data.keys().hasOnly(['projectId','contractorId','name','phone','trade','dailyWage','createdAt'])
+        && request.resource.data.keys().hasAll(['projectId','contractorId','name','phone','trade','dailyWage','createdAt'])
+        && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 100
+        && request.resource.data.phone is string && request.resource.data.phone.size() <= 30
+        && request.resource.data.trade in ['Mason','Electrician','Plumber','Carpenter','Helper','Painter','Supervisor','Other']
+        && request.resource.data.dailyWage is int && request.resource.data.dailyWage >= 0;
+      allow get: if readOwner()
+        || (teamAccess(resource.data.projectId)
+          && resource.data.contractorId == profile().contractorId
+          && (profile().role == 'supervisor' || profile().workerId == workerId));
+      allow list: if readOwner()
+        || (teamAccess(resource.data.projectId)
+          && resource.data.contractorId == profile().contractorId
+          && profile().role == 'supervisor');
+      allow update, delete: if false;
+    }
+
+    match /attendance/{attendanceId} {
+      function validMark() {
+        return (contractor() || supervisorAccess(request.resource.data.projectId))
+          && request.resource.data.keys().hasOnly(['projectId','contractorId','workerId','date','status','updatedAt'])
+          && request.resource.data.keys().hasAll(['projectId','contractorId','workerId','date','status','updatedAt'])
+          && request.resource.data.projectId is string
+          && (request.resource.data.contractorId == request.auth.uid
+              || (supervisorAccess(request.resource.data.projectId)
+                  && request.resource.data.contractorId == profile().contractorId))
+          && (ownsProject(request.resource.data.projectId)
+              || supervisorAccess(request.resource.data.projectId))
+          && exists(/databases/$(database)/documents/workers/$(request.resource.data.workerId))
+          && get(/databases/$(database)/documents/workers/$(request.resource.data.workerId)).data.projectId == request.resource.data.projectId
+          && get(/databases/$(database)/documents/workers/$(request.resource.data.workerId)).data.contractorId == request.resource.data.contractorId
+          && request.resource.data.date is string && request.resource.data.date.size() == 10
+          && request.resource.data.status in ['Present','Absent','Half Day']
+          && request.resource.data.updatedAt == request.time;
+      }
+      allow create: if validMark();
+      allow get, list: if readOwner()
+        || (teamAccess(resource.data.projectId)
+            && resource.data.contractorId == profile().contractorId
+            && (profile().role == 'supervisor' || resource.data.workerId == profile().workerId));
+      allow update: if (readOwner() || supervisorAccess(resource.data.projectId)) && validMark()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','updatedAt'])
+        && request.resource.data.workerId == resource.data.workerId
+        && request.resource.data.projectId == resource.data.projectId;
+      allow delete: if false;
+    }
+
+    match /payroll_payments/{paymentId} {
+      allow create: if childOwnerCreate()
+        && request.resource.data.keys().hasAll(['projectId','contractorId','workerId','month','amount','note','paymentDate','createdAt'])
+        && request.resource.data.keys().hasOnly(['projectId','contractorId','workerId','month','amount','note','paymentDate','createdAt'])
+        && ownsWorker(request.resource.data.workerId,request.resource.data.projectId)
+        && request.resource.data.month is string && request.resource.data.month.size() == 7
+        && request.resource.data.paymentDate is string && request.resource.data.paymentDate.size() == 10
+        && request.resource.data.note is string && request.resource.data.note.size() <= 200
+        && request.resource.data.amount is int && request.resource.data.amount > 0;
+      allow get, list: if readOwner()
+        || (teamAccess(resource.data.projectId)
+          && profile().role == 'worker'
+          && resource.data.workerId == profile().workerId
+          && resource.data.contractorId == profile().contractorId);
+      allow update, delete: if false;
+    }
+
+    match /tasks/{taskId} {
+      function validTask() {
+        return request.resource.data.title is string && request.resource.data.title.size() > 0 && request.resource.data.title.size() <= 100
+          && request.resource.data.description is string && request.resource.data.description.size() <= 1000
+          && request.resource.data.priority in ['Low','Normal','High','Urgent']
+          && request.resource.data.dueDate is string && request.resource.data.dueDate.size() == 10
+          && request.resource.data.assignedWorkerId is string
+          && (request.resource.data.assignedWorkerId == '' || ownsWorker(request.resource.data.assignedWorkerId,request.resource.data.projectId))
+          && request.resource.data.status in ['Pending','In Progress','Done']
+          && request.resource.data.updatedAt == request.time;
+      }
+      allow create: if childOwnerCreate()
+        && request.resource.data.keys().hasAll(['projectId','contractorId','title','description','priority','dueDate','assignedWorkerId','status','createdAt','updatedAt'])
+        && request.resource.data.keys().hasOnly(['projectId','contractorId','title','description','priority','dueDate','assignedWorkerId','status','createdAt','updatedAt'])
+        && request.resource.data.status == 'Pending' && validTask();
+      allow get, list: if readOwner()
+        || (teamAccess(resource.data.projectId)
+          && resource.data.contractorId == profile().contractorId
+          && (profile().role == 'supervisor'
+            || resource.data.assignedWorkerId == profile().workerId));
+      allow update: if (
+        (contractor() && readOwner() && validTask())
+        || (teamAccess(resource.data.projectId)
+          && resource.data.contractorId == profile().contractorId
+          && (supervisorAccess(resource.data.projectId)
+              || (profile().role == 'worker' && resource.data.assignedWorkerId == profile().workerId))
+          && request.resource.data.status in ['Pending','In Progress','Done']
+          && request.resource.data.updatedAt == request.time)
+        )
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','updatedAt']);
+      allow delete: if false;
+    }
+
+    match /progress_updates/{updateId} {
+      allow create: if (childOwnerCreate()
+          || (supervisorAccess(request.resource.data.projectId)
+              && request.resource.data.contractorId == profile().contractorId
+              && request.resource.data.createdAt == request.time))
+        && request.resource.data.keys().hasAll(['projectId','contractorId','notes','completionPercent','date','imageBase64','createdAt'])
+        && request.resource.data.keys().hasOnly(['projectId','contractorId','notes','completionPercent','date','imageBase64','createdAt'])
+        && request.resource.data.notes is string && request.resource.data.notes.size() > 0 && request.resource.data.notes.size() <= 1000
+        && request.resource.data.completionPercent is int && request.resource.data.completionPercent >= 0 && request.resource.data.completionPercent <= 100
+        && request.resource.data.date is string && request.resource.data.date.size() == 10
+        && request.resource.data.imageBase64 is string && request.resource.data.imageBase64.size() <= 180000;
+      allow get, list: if readOwner()
+        || (teamAccess(resource.data.projectId)
+           && profile().role == 'supervisor'
+           && resource.data.contractorId == profile().contractorId);
+      allow update, delete: if false;
+    }
+
+    match /suppliers/{supplierId} {
+      allow create: if childOwnerCreate()
+        && request.resource.data.keys().hasAll(['projectId','contractorId','name','phone','category','createdAt'])
+        && request.resource.data.keys().hasOnly(['projectId','contractorId','name','phone','category','createdAt'])
+        && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 100
+        && request.resource.data.phone is string && request.resource.data.phone.size() <= 30
+        && request.resource.data.category is string && request.resource.data.category.size() <= 200;
+      allow get, list: if readOwner();
+      allow update, delete: if false;
+    }
+
+    match /material_purchases/{purchaseId} {
+      allow create: if childOwnerCreate()
+        && request.resource.data.keys().hasAll(['projectId','contractorId','materialId','materialName','supplierName','quantity','unitPrice','totalCost','date','note','createdAt'])
+        && request.resource.data.keys().hasOnly(['projectId','contractorId','materialId','materialName','supplierName','quantity','unitPrice','totalCost','date','note','createdAt'])
+        && request.resource.data.quantity is int && request.resource.data.quantity > 0
+        && request.resource.data.unitPrice is int && request.resource.data.unitPrice > 0
+        && request.resource.data.totalCost is int && request.resource.data.totalCost == request.resource.data.quantity * request.resource.data.unitPrice
+        && request.resource.data.materialName is string && request.resource.data.materialName.size() > 0
+        && request.resource.data.supplierName is string && request.resource.data.supplierName.size() <= 100
+        && request.resource.data.note is string && request.resource.data.note.size() <= 1000
+        && request.resource.data.date is string && request.resource.data.date.size() == 10
+        && exists(/databases/$(database)/documents/materials/$(request.resource.data.materialId))
+        && get(/databases/$(database)/documents/materials/$(request.resource.data.materialId)).data.projectId == request.resource.data.projectId
+        && get(/databases/$(database)/documents/materials/$(request.resource.data.materialId)).data.contractorId == request.auth.uid;
+      allow get, list: if readOwner();
+      allow update, delete: if false;
+    }
+
+    match /stock_transactions/{transactionId} {
+      allow create: if childOwnerCreate()
+        && request.resource.data.keys().hasAll(['projectId','contractorId','materialId','type','quantity','date','notes','createdAt'])
+        && request.resource.data.keys().hasOnly(['projectId','contractorId','materialId','type','quantity','date','notes','createdAt'])
+        && request.resource.data.type in ['Stock In','Stock Out']
+        && request.resource.data.quantity is int && request.resource.data.quantity > 0
+        && request.resource.data.date is string && request.resource.data.date.size() == 10
+        && request.resource.data.notes is string && request.resource.data.notes.size() <= 1000
+        && exists(/databases/$(database)/documents/materials/$(request.resource.data.materialId))
+        && get(/databases/$(database)/documents/materials/$(request.resource.data.materialId)).data.contractorId == request.auth.uid
+        && get(/databases/$(database)/documents/materials/$(request.resource.data.materialId)).data.projectId == request.resource.data.projectId;
+      allow get, list: if readOwner();
+      allow update, delete: if false;
+    }
+  }
+}

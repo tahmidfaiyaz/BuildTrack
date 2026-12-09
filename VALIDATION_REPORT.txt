@@ -1,0 +1,25 @@
+BuildTrack 2.3 offline verification
+62 Kotlin files parsed; 0 syntax errors
+66 XML files; 162 R.id references; 41 Activities; 4 authentication files unchanged.
+PASS budget forecast
+PASS zero completion
+PASS no expenditure
+PASS schedule
+PASS schedule clamp
+PASS invalid schedule
+PASS weighted score
+PASS missing indicator
+PASS no indicators
+PASS reorder point
+PASS recommended quantity
+PASS days to reorder
+PASS days to minimum
+PASS zero rate
+PASS weighted milestones
+PASS no milestones
+PASS stock safety
+PASS threshold crossing
+PASS no repeat alert
+PASS stock forecast
+20 checks passed
+Android build and device/Firebase tests: NOT RUN.

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+ <color name="pr_bg">#F8F7F5</color><color name="pr_paper">#FFFFFF</color><color name="pr_ink">#22252C</color>
+ <color name="pr_muted">#85818A</color><color name="pr_orange">#FE6A0A</color><color name="pr_orange_dark">#E95600</color>
+ <color name="pr_amber">#FFBF56</color><color name="pr_soft_orange">#FFF0DF</color><color name="pr_line">#EEECE9</color>
+ <color name="pr_green">#278A55</color><color name="pr_soft_green">#EAF8EE</color>
+ <color name="pr_red">#C63F32</color><color name="pr_soft_red">#FFF0ED</color>
+</resources>

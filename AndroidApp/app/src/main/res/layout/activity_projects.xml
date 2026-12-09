@@ -1,49 +1,21 @@
-
-
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="20dp">
-
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="My Construction Projects"
-        android:textSize="25sp"
-        android:textStyle="bold"
-        android:layout_marginBottom="16dp"/>
-
-    <ProgressBar
-        android:id="@+id/progressProjects"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center_horizontal"
-        android:visibility="visible"/>
-
-    <TextView
-        android:id="@+id/tvEmptyProjects"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="No projects found. Create your first project!"
-        android:textSize="16sp"
-        android:gravity="center"
-        android:padding="24dp"
-        android:visibility="gone"/>
-
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/recyclerProjects"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:clipToPadding="false"
-        android:paddingTop="12dp"/>
-
-    <Button
-        android:id="@+id/btnBackDashboard"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Back to Dashboard"/>
-
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@color/pr_bg" android:padding="16dp">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="23dp" android:background="@drawable/pr_soft_header">
+    <TextView  android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="YOUR WORKSPACES" android:textSize="11sp" android:textColor="@color/pr_orange"
+        android:textStyle="bold"   />
+    <TextView  android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Construction projects" android:textSize="27sp" android:textColor="@color/pr_ink"
+        android:textStyle="bold" android:layout_marginTop="6dp"  />
+    <TextView  android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Open any project to manage its site, costs and team." android:textSize="13sp" android:textColor="@color/pr_muted"
+         android:layout_marginTop="6dp"  />
+  </LinearLayout>
+  <ProgressBar android:id="@+id/progressProjects" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center_horizontal" android:layout_marginTop="12dp" />
+  <TextView android:id="@+id/tvEmptyProjects" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="No projects yet. Create your first construction site." android:gravity="center" android:textColor="@color/pr_muted" android:textSize="15sp" android:padding="25dp" android:visibility="gone" />
+  <androidx.recyclerview.widget.RecyclerView android:id="@+id/recyclerProjects" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:clipToPadding="false" android:paddingTop="16dp" />
+  <Button android:id="@+id/btnBackDashboard" android:layout_width="match_parent" android:layout_height="52dp"
+        android:text="Back to dashboard" android:textAllCaps="false" android:textStyle="bold" android:textSize="14sp"
+        android:background="@drawable/pr_button_light" android:tag="premium-secondary"
+        android:backgroundTint="@null" android:textColor="@color/pr_orange" android:layout_marginTop="8dp" />
 </LinearLayout>

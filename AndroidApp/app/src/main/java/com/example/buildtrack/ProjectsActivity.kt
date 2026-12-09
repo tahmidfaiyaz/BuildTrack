@@ -31,6 +31,7 @@ class ProjectsActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
 
         setContentView(R.layout.activity_projects)
+        PremiumUi.decorate(this)
 
         db = FirebaseFirestore.getInstance()
         auth = FirebaseAuth.getInstance()

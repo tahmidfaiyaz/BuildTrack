@@ -1,80 +1,38 @@
 ============================================================
-              CSE489 BUILDTRACK - AI USE DECLARATION
-                    MILESTONES 1 AND 2
+BUILDTRACK — AI USAGE DECLARATION (REVIEW BEFORE SUBMISSION)
+============================================================
+Course: CSE489 — Mobile Application Development
+Project: BuildTrack
+Student name: [CONFIRM NAME]
+Student ID: [CONFIRM STUDENT ID]
+Date: [ENTER DATE]
+
+AI tools used: ChatGPT.
+
+Purpose of AI use:
+- Brainstorming feature scope, relational ERD and navigation wireframes.
+- Explaining Android Studio, Kotlin, XML, Firebase Auth and Firestore.
+- Generating and revising substantial Kotlin Activity and data-class source files.
+- Generating and revising XML layouts, navigation and Firestore Security Rules.
+- Debugging app logic, access control and database queries.
+- Building an integrated contractor-side ZIP and extending it with invite-based worker/supervisor accounts.
+- Drafting README, documentation, tests and report outline.
+
+AI-assisted files include many files under AndroidApp/app/src/main/java/com/example/buildtrack,
+AndroidApp/app/src/main/res/layout, Firebase/firestore.rules, README.md, and project documentation.
+This was substantial code generation, not merely autocompletion.
+
+Validation performed by student: [DESCRIBE ACTUAL LOCAL TESTS ONLY]
+Student changes and original work: [DESCRIBE ACCURATELY]
+Known missing/unverified components: See README.md and TEST_CHECKLIST.md.
+
+Declaration: I have disclosed the AI assistance used, understand I am responsible for
+reviewing and explaining my submission, and will not claim untested features are verified.
+Signature: [SIGN]
 ============================================================
 
-Student name: Tahmid Faiyaz
-Student ID:   23201212
-Project:      BuildTrack - Construction Management Android App
-Course:       CSE489 - Mobile Application Development
-Date:         [Date of final review/submission]
 
-1. AI TOOL(S) USED
-[X] ChatGPT
-[ ] Other (specify if used): ______________________________
+Additional disclosure for BuildTrack 2.1 upgrade, 8 December 2026:
+AI assistance was used to design and generate code for a modern contractor dashboard, smart inventory forecasts and demo-day stock transaction handling, notification support, private device-local site photo gallery, Firestore rule amendments, unit tests, and documentation. The student must review, run, test, and explain the implementation before submission. This upgrade has not yet been independently verified with a full Android build and Firebase integration tests.
 
-2. PURPOSE AND EXTENT OF AI ASSISTANCE
-[X] Learning and explaining Android, Kotlin, Firebase, Gradle
-[X] Brainstorming and organizing app features and architecture
-[X] Drafting traditional ERD/DBML and wireframe/navigation designs
-[X] Generating complete Kotlin Activity and adapter code
-[X] Generating complete Android XML layout files
-[X] Drafting Cloud Firestore Security Rules and data structures
-[X] Debugging build, Firebase, navigation, and database issues
-[X] Planning manual tests, documentation, and video explanation
-
-3. WHAT AI HELPED CREATE
-
-Milestone 1:
-- Proposed feature list and project description.
-- Traditional SQL-style ERD / DBML and relationship planning.
-- Low-fidelity Android wireframes and screen-navigation mapping.
-- Early README, AI declaration, and prompt-log drafts.
-
-Milestone 2:
-- Kotlin code for registration, login, and contractor dashboard.
-- Kotlin/XML for project creation, listing, project details, and editing.
-- Kotlin/XML for adding expenses and displaying project expense history,
-  total spending, and remaining budget.
-- Kotlin/XML for project-level materials, inventory list, low-stock
-  warnings, Stock In, and Stock Out.
-- Firestore read/write logic, owner-based access patterns, and security
-  rules for users, projects, expenses, and materials.
-- Troubleshooting support for Firebase dependencies, local configuration,
-  activity navigation, Firestore permissions, and Git/GitHub.
-- Manual testing suggestions and submission/video preparation.
-
-Some Kotlin and XML files were drafted at the FULL FILE level, not just
-as isolated snippets. The submitted code should not be described as
-entirely manually authored without AI assistance.
-
-4. WORK PERFORMED / VERIFIED BY THE STUDENT
-
-- Selected the approved project scope and implemented it in Android Studio.
-- Configured Firebase Authentication and Firestore and ran the app.
-- Integrated and adapted the suggested Kotlin/XML code and database rules.
-- Tested the implemented workflows with the Android emulator.
-- Checked persisted Firestore data and GitHub version history.
-- Reviewed the final files and prepared a demonstration.
-
-Review the statements above and remove or correct anything that does not
-accurately describe what you personally did.
-
-5. LIMITATIONS
-
-This milestone implements contractor authentication and three core
-contractor modules: Projects, Expenses/Budget, and Material Inventory.
-It does not claim that worker/supervisor dashboards, all original planned
-features, or comprehensive automated testing are complete.
-
-6. DECLARATION
-
-I have disclosed the AI assistance used in planning, writing, debugging,
-and documenting this project. I understand that I am responsible for
-checking the final code and documentation, demonstrating the working
-features, and answering questions about the implementation.
-
-Student signature/name: Tahmid Faiyaz
-Date: ______________________
-
-============================================================
+Additional final disclosure: ChatGPT assisted with the premium orange redesign, project-health scoring, schedule and cost forecasts, reorder recommendations, weighted milestones, before/after comparison, alert center, PDF reporting, and the SitePhotoStore bounds-decoding fix. The student reported all eight manual testing phases passed. Local Gradle/lint logs and formal security-test evidence have not been independently reviewed. Confirm the exact testing performed, student contributions, identity, date, and signature before submission.

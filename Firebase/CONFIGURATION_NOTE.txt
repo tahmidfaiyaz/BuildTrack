@@ -1,0 +1,7 @@
+WARNING: The earlier candidate ZIP contained an app/google-services.json pointing to an earlier Firebase project.
+This upgraded ZIP intentionally does NOT bundle that old configuration.
+
+Copy app/google-services.json from the BuildTrack version currently running against your NEW TESTING Firebase project, or download a NEW google-services.json for the test project from Firebase Console -> Project settings -> Your Android apps.
+Package name / applicationId: com.example.buildtrack
+Place it in AndroidApp/app/google-services.json before Gradle sync/build.
+Do not copy the JSON from the original Milestone 2 project by accident.

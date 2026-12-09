@@ -39,6 +39,7 @@ class InventoryActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
 
         setContentView(R.layout.activity_inventory)
+        PremiumUi.decorate(this)
 
         auth = FirebaseAuth.getInstance()
         db = FirebaseFirestore.getInstance()
@@ -72,18 +73,14 @@ class InventoryActivity : AppCompatActivity() {
             findViewById(R.id.btnAddMaterial)
 
         // Set up RecyclerView
-        materialAdapter = MaterialAdapter { material ->
-
-            val intent = Intent(
-                this,
-                AdjustStockActivity::class.java
-            )
-
-            intent.putExtra("projectId", projectId)
-            intent.putExtra("materialId", material.id)
-
-            startActivity(intent)
-        }
+        materialAdapter = MaterialAdapter(
+            onMaterialClick = { material ->
+                openMaterial(AdjustStockActivity::class.java, material.id)
+            },
+            onUsageClick = { material ->
+                openMaterial(MaterialUsageActivity::class.java, material.id)
+            }
+        )
 
         recyclerMaterials.layoutManager =
             LinearLayoutManager(this)
@@ -103,6 +100,13 @@ class InventoryActivity : AppCompatActivity() {
 
                 startActivity(intent)
             }
+        }
+
+        findViewById<Button>(R.id.btnStockHistory).setOnClickListener {
+            UiKit.go(this,StockHistoryActivity::class.java,projectId)
+        }
+        findViewById<Button>(R.id.btnMaterialPurchases).setOnClickListener {
+            UiKit.go(this,PurchasesActivity::class.java,projectId)
         }
 
         // Return to Project Details
@@ -217,6 +221,8 @@ class InventoryActivity : AppCompatActivity() {
                             document.getLong("quantity") ?: 0L,
                         minimumStock =
                             document.getLong("minimumStock") ?: 0L,
+                        dailyUsage = document.getLong("dailyUsage") ?: 0L,
+                        simulationDay = document.getLong("simulationDay") ?: 0L,
                         createdAtSeconds =
                             document.getTimestamp("createdAt")
                                 ?.seconds ?: 0L
@@ -259,6 +265,12 @@ class InventoryActivity : AppCompatActivity() {
 
         projectVerified = false
         btnAddMaterial.isEnabled = false
+    }
+
+    private fun openMaterial(activity: Class<*>, materialId: String) {
+        startActivity(Intent(this, activity)
+            .putExtra("projectId", projectId)
+            .putExtra("materialId", materialId))
     }
 
     private fun showMessage(message: String) {

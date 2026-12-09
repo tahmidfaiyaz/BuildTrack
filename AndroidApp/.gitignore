@@ -23,3 +23,11 @@ keystore.properties
 # Temporary files
 *.log
 *.tmp
+
+# Firebase environment file: intentionally supplied locally by tester
+app/google-services.json
+
+.kotlin/
+*.apk
+*.aab
+.env

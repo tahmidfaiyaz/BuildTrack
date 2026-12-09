@@ -1,0 +1,9 @@
+BuildTrack 2.2 — additional AI assistance disclosure draft
+
+Date: 8 December 2026
+Contributor: [Student to confirm]
+
+An AI assistant was used to propose and generate an orange-gradient redesign of the existing BuildTrack Android user interface, including new XML layouts, drawable shapes/icons, custom Canvas views for architectural illustration and progress chart, UI helper functions, navigation wiring and documentation. The assistant retained the preexisting Login and Registration source/layout files without modification and preserved existing Firestore and business logic to the extent possible. The source project was statically inspected, but Android Gradle build and device tests were not completed in the assistant environment; the student is responsible for running these tests, understanding the code, correcting any errors, and complying with course AI-use policies. Update the formal Doc/AI_Declaration.txt and prompts log to reflect this work accurately.
+
+
+Additional AI-assisted changes: version 2.3 DecisionMath and ProjectInsights algorithms, charts, milestone management, lead-time and reorder forecasts, notification center, before/after local photo comparison, and PDF reporting; associated rules and unit tests. Twenty offline mathematical checks and static Kotlin/XML parsing passed. Full Android build, runtime and Firebase rules are not independently validated. Review, understand, and accurately disclose your own testing and modifications before submission.

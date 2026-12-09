@@ -2,6 +2,7 @@
 
 <ScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
+    android:background="@color/pr_bg"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true">
@@ -16,7 +17,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Create New Project"
-            android:textSize="26sp"
+            android:textColor="@color/pr_orange" android:textSize="26sp"
             android:textStyle="bold"
             android:layout_marginBottom="24dp"/>
 

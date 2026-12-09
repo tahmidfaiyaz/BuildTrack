@@ -1,58 +1,13 @@
-
-
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:orientation="vertical"
-    android:padding="16dp"
-    android:layout_marginBottom="12dp"
-    android:background="#F0F0F7">
-
-    <TextView
-        android:id="@+id/tvProjectName"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Project Name"
-        android:textColor="#212121"
-        android:textStyle="bold"
-        android:textSize="20sp"/>
-
-    <TextView
-        android:id="@+id/tvProjectLocation"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Location"
-        android:textColor="#444444"
-        android:textSize="15sp"
-        android:layout_marginTop="8dp"/>
-
-    <TextView
-        android:id="@+id/tvProjectBudget"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Budget"
-        android:textColor="#444444"
-        android:textSize="15sp"
-        android:layout_marginTop="5dp"/>
-
-    <TextView
-        android:id="@+id/tvProjectDates"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Start - End"
-        android:textColor="#444444"
-        android:textSize="14sp"
-        android:layout_marginTop="5dp"/>
-
-    <TextView
-        android:id="@+id/tvProjectStatus"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Status"
-        android:textColor="#6750A4"
-        android:textStyle="bold"
-        android:textSize="14sp"
-        android:layout_marginTop="8dp"/>
-
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/pr_paper_card" android:padding="18dp" android:layout_marginBottom="13dp" android:clickable="true" android:focusable="true">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+    <ImageView android:layout_width="42dp" android:layout_height="42dp" android:background="@drawable/pr_orange_chip" android:padding="9dp" android:src="@drawable/pr_ic_building" android:contentDescription="Project" />
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="13dp">
+      <TextView android:id="@+id/tvProjectName" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Project" android:textStyle="bold" android:textColor="@color/pr_ink" android:textSize="18sp" />
+      <TextView android:id="@+id/tvProjectLocation" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Location" android:textColor="@color/pr_muted" android:textSize="12sp" android:layout_marginTop="3dp" />
+    </LinearLayout>
+  </LinearLayout>
+  <TextView android:id="@+id/tvProjectBudget" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Budget" android:textColor="@color/pr_ink" android:textSize="16sp" android:textStyle="bold" android:layout_marginTop="14dp" />
+  <TextView android:id="@+id/tvProjectDates" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Dates" android:textColor="@color/pr_muted" android:textSize="12sp" android:layout_marginTop="6dp" />
+  <TextView android:id="@+id/tvProjectStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Status" android:textColor="@color/pr_orange" android:textSize="12sp" android:textStyle="bold" android:layout_marginTop="10dp" />
 </LinearLayout>

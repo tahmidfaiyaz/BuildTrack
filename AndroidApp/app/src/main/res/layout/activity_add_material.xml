@@ -2,6 +2,7 @@
 
 <ScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
+    android:background="@color/pr_bg"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true">
@@ -16,11 +17,11 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Add New Material"
-            android:textSize="26sp"
+            android:textColor="@color/pr_orange" android:textSize="26sp"
             android:textStyle="bold"
             android:layout_marginBottom="12dp" />
 
-        <TextView
+        <TextView android:textColor="@color/pr_ink"
             android:id="@+id/tvAddMaterialProject"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -34,7 +35,7 @@
             android:layout_gravity="center_horizontal"
             android:layout_marginTop="12dp" />
 
-        <TextView
+        <TextView android:textColor="@color/pr_ink"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Material Name"
@@ -48,7 +49,7 @@
             android:hint="Example: Cement"
             android:inputType="textCapWords" />
 
-        <TextView
+        <TextView android:textColor="@color/pr_ink"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Unit"
@@ -60,7 +61,7 @@
             android:layout_width="match_parent"
             android:layout_height="50dp" />
 
-        <TextView
+        <TextView android:textColor="@color/pr_ink"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Initial Quantity"
@@ -74,7 +75,7 @@
             android:hint="Example: 100"
             android:inputType="number" />
 
-        <TextView
+        <TextView android:textColor="@color/pr_ink"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Minimum Stock Level"
@@ -87,6 +88,15 @@
             android:layout_height="wrap_content"
             android:hint="Example: 20"
             android:inputType="number" />
+
+        <TextView android:textColor="@color/pr_ink"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Planned Daily Use (optional)" android:textSize="16sp"
+            android:layout_marginTop="20dp" />
+        <EditText
+            android:id="@+id/etMaterialDailyUsage"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="Example: 5 per day" android:inputType="number" />
 
         <TextView
             android:layout_width="match_parent"

@@ -25,6 +25,7 @@ class AddMaterialActivity : AppCompatActivity() {
     private lateinit var etName: EditText
     private lateinit var etQuantity: EditText
     private lateinit var etMinimum: EditText
+    private lateinit var etDailyUsage: EditText
     private lateinit var spUnit: Spinner
     private lateinit var btnSave: Button
     private lateinit var progressLoading: ProgressBar
@@ -45,6 +46,7 @@ class AddMaterialActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
 
         setContentView(R.layout.activity_add_material)
+        PremiumUi.decorate(this)
 
         auth = FirebaseAuth.getInstance()
         db = FirebaseFirestore.getInstance()
@@ -61,6 +63,7 @@ class AddMaterialActivity : AppCompatActivity() {
         etName = findViewById(R.id.etMaterialName)
         etQuantity = findViewById(R.id.etMaterialQuantity)
         etMinimum = findViewById(R.id.etMaterialMinimum)
+        etDailyUsage = findViewById(R.id.etMaterialDailyUsage)
         spUnit = findViewById(R.id.spMaterialUnit)
         btnSave = findViewById(R.id.btnSaveMaterial)
 
@@ -179,6 +182,11 @@ class AddMaterialActivity : AppCompatActivity() {
             return
         }
 
+        val usage = etDailyUsage.text.toString().trim().ifBlank { "0" }.toLongOrNull()
+        if (usage == null || usage < 0L) {
+            etDailyUsage.error = "Enter daily usage (0 or greater)"
+            return
+        }
         val user = auth.currentUser
 
         if (user == null) {
@@ -196,6 +204,8 @@ class AddMaterialActivity : AppCompatActivity() {
             "unit" to unit,
             "quantity" to quantity,
             "minimumStock" to minimum,
+            "dailyUsage" to usage,
+            "simulationDay" to 0L,
             "createdAt" to FieldValue.serverTimestamp(),
             "updatedAt" to FieldValue.serverTimestamp()
         )
