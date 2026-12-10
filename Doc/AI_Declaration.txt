@@ -1,38 +1,82 @@
 ============================================================
-BUILDTRACK — AI USAGE DECLARATION (REVIEW BEFORE SUBMISSION)
-============================================================
-Course: CSE489 — Mobile Application Development
-Project: BuildTrack
-Student name: [CONFIRM NAME]
-Student ID: [CONFIRM STUDENT ID]
-Date: [ENTER DATE]
-
-AI tools used: ChatGPT.
-
-Purpose of AI use:
-- Brainstorming feature scope, relational ERD and navigation wireframes.
-- Explaining Android Studio, Kotlin, XML, Firebase Auth and Firestore.
-- Generating and revising substantial Kotlin Activity and data-class source files.
-- Generating and revising XML layouts, navigation and Firestore Security Rules.
-- Debugging app logic, access control and database queries.
-- Building an integrated contractor-side ZIP and extending it with invite-based worker/supervisor accounts.
-- Drafting README, documentation, tests and report outline.
-
-AI-assisted files include many files under AndroidApp/app/src/main/java/com/example/buildtrack,
-AndroidApp/app/src/main/res/layout, Firebase/firestore.rules, README.md, and project documentation.
-This was substantial code generation, not merely autocompletion.
-
-Validation performed by student: [DESCRIBE ACTUAL LOCAL TESTS ONLY]
-Student changes and original work: [DESCRIBE ACCURATELY]
-Known missing/unverified components: See README.md and TEST_CHECKLIST.md.
-
-Declaration: I have disclosed the AI assistance used, understand I am responsible for
-reviewing and explaining my submission, and will not claim untested features are verified.
-Signature: [SIGN]
+           AI USAGE DECLARATION
 ============================================================
 
+Name: Tahmid Faiyaz
+Student ID: 23201212
+Assignment: CSE489 Final Project - BuildTrack 2.3
+Date: 10/12/26
 
-Additional disclosure for BuildTrack 2.1 upgrade, 8 December 2026:
-AI assistance was used to design and generate code for a modern contractor dashboard, smart inventory forecasts and demo-day stock transaction handling, notification support, private device-local site photo gallery, Firestore rule amendments, unit tests, and documentation. The student must review, run, test, and explain the implementation before submission. This upgrade has not yet been independently verified with a full Android build and Firebase integration tests.
+------------------------------------------------------------
+1. AI TOOLS USED (check all that apply)
+------------------------------------------------------------
+[ ] None
+[x] ChatGPT
+[ ] GitHub Copilot
+[ ] Google Gemini
+[ ] Claude
+[ ] Cursor
+[ ] Other: ________________
 
-Additional final disclosure: ChatGPT assisted with the premium orange redesign, project-health scoring, schedule and cost forecasts, reorder recommendations, weighted milestones, before/after comparison, alert center, PDF reporting, and the SitePhotoStore bounds-decoding fix. The student reported all eight manual testing phases passed. Local Gradle/lint logs and formal security-test evidence have not been independently reviewed. Confirm the exact testing performed, student contributions, identity, date, and signature before submission.
+------------------------------------------------------------
+2. PURPOSE OF AI USE (check all that apply)
+------------------------------------------------------------
+[x] Learning/understanding concepts
+[x] Debugging my code
+[x] Generating code snippets
+[x] Writing text content
+[x] Design/styling ideas
+[x] Image generation
+
+
+------------------------------------------------------------
+3. DESCRIPTION OF AI USE
+------------------------------------------------------------
+Briefly describe what you used AI for and how:
+
+ChatGPT assisted substantially with project planning, schema and wireframe
+creation, generation and revision of Kotlin source files and XML layouts,
+Firebase Authentication and Firestore integration, security rules, and
+integrated Android project ZIP packages. AI also assisted with inventory
+transactions, daily-consumption simulation, local notifications, staff
+roles, payroll, tasks, supplier purchases, project health, budget and
+inventory forecasts, construction milestones, PDF reports, local photo
+storage and the premium orange UI redesign. AI generated fictional demo
+site images and helped diagnose and fix the bitmap decoding error in
+SitePhotoStore.kt. It assisted with documentation, presentation preparation
+and a GitHub upload script.
+
+
+
+------------------------------------------------------------
+4. AI-ASSISTED SECTIONS
+------------------------------------------------------------
+List specific files/sections where AI helped significantly:
+
+File: AndroidApp/app/src/main/java/com/example/buildtrack/
+Section: Substantial Kotlin Activity, model, adapter and helper implementation
+File: AndroidApp/app/src/main/res/ and AndroidManifest.xml
+Section: XML layouts, styles, navigation and permissions
+File: Firebase/firestore.rules and Gradle configuration
+Section: Backend integration and role-based database rules
+File: DecisionMath.kt, ProjectInsights.kt, MaterialUsageActivity.kt,
+      SitePhotoStore.kt, MilestonesActivity.kt and report/alert modules
+Section: Decision-support calculations, local storage, testing and debugging
+File: Schema/, Wireframes/, README.md, Doc/ and supporting guides
+Section: Design and documentation assistance
+
+------------------------------------------------------------
+5. DECLARATION
+------------------------------------------------------------
+I declare that:
+- This disclosure is complete and accurate
+- I understand all code in my submission
+- I can explain and modify my work if asked
+- I take full responsibility for my submission
+
+Signature: Tahmid Faiyaz
+Date: 10/12/26
+
+============================================================
+Save as: Doc/AI_Declaration.txt
+============================================================
