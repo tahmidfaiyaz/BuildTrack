@@ -42,13 +42,15 @@ class EditProjectActivity : AppCompatActivity() {
         "Planned",
         "Ongoing",
         "Delayed",
-        "Completed"
+        "Completed",
+        "Archived"
     )
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
         setContentView(R.layout.activity_edit_project)
+        PremiumUi.decorate(this)
 
         db = FirebaseFirestore.getInstance()
         auth = FirebaseAuth.getInstance()

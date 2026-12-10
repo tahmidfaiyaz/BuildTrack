@@ -1,80 +1,82 @@
 ============================================================
-              CSE489 BUILDTRACK - AI USE DECLARATION
-                    MILESTONES 1 AND 2
+           AI USAGE DECLARATION
 ============================================================
 
-Student name: Tahmid Faiyaz
-Student ID:   23201212
-Project:      BuildTrack - Construction Management Android App
-Course:       CSE489 - Mobile Application Development
-Date:         [Date of final review/submission]
+Name: Tahmid Faiyaz
+Student ID: 23201212
+Assignment: CSE489 Final Project - BuildTrack 2.3
+Date: 10/12/26
 
-1. AI TOOL(S) USED
-[X] ChatGPT
-[ ] Other (specify if used): ______________________________
+------------------------------------------------------------
+1. AI TOOLS USED (check all that apply)
+------------------------------------------------------------
+[ ] None
+[x] ChatGPT
+[ ] GitHub Copilot
+[ ] Google Gemini
+[ ] Claude
+[ ] Cursor
+[ ] Other: ________________
 
-2. PURPOSE AND EXTENT OF AI ASSISTANCE
-[X] Learning and explaining Android, Kotlin, Firebase, Gradle
-[X] Brainstorming and organizing app features and architecture
-[X] Drafting traditional ERD/DBML and wireframe/navigation designs
-[X] Generating complete Kotlin Activity and adapter code
-[X] Generating complete Android XML layout files
-[X] Drafting Cloud Firestore Security Rules and data structures
-[X] Debugging build, Firebase, navigation, and database issues
-[X] Planning manual tests, documentation, and video explanation
+------------------------------------------------------------
+2. PURPOSE OF AI USE (check all that apply)
+------------------------------------------------------------
+[x] Learning/understanding concepts
+[x] Debugging my code
+[x] Generating code snippets
+[x] Writing text content
+[x] Design/styling ideas
+[x] Image generation
 
-3. WHAT AI HELPED CREATE
 
-Milestone 1:
-- Proposed feature list and project description.
-- Traditional SQL-style ERD / DBML and relationship planning.
-- Low-fidelity Android wireframes and screen-navigation mapping.
-- Early README, AI declaration, and prompt-log drafts.
+------------------------------------------------------------
+3. DESCRIPTION OF AI USE
+------------------------------------------------------------
+Briefly describe what you used AI for and how:
 
-Milestone 2:
-- Kotlin code for registration, login, and contractor dashboard.
-- Kotlin/XML for project creation, listing, project details, and editing.
-- Kotlin/XML for adding expenses and displaying project expense history,
-  total spending, and remaining budget.
-- Kotlin/XML for project-level materials, inventory list, low-stock
-  warnings, Stock In, and Stock Out.
-- Firestore read/write logic, owner-based access patterns, and security
-  rules for users, projects, expenses, and materials.
-- Troubleshooting support for Firebase dependencies, local configuration,
-  activity navigation, Firestore permissions, and Git/GitHub.
-- Manual testing suggestions and submission/video preparation.
+ChatGPT assisted substantially with project planning, schema and wireframe
+creation, generation and revision of Kotlin source files and XML layouts,
+Firebase Authentication and Firestore integration, security rules, and
+integrated Android project ZIP packages. AI also assisted with inventory
+transactions, daily-consumption simulation, local notifications, staff
+roles, payroll, tasks, supplier purchases, project health, budget and
+inventory forecasts, construction milestones, PDF reports, local photo
+storage and the premium orange UI redesign. AI generated fictional demo
+site images and helped diagnose and fix the bitmap decoding error in
+SitePhotoStore.kt. It assisted with documentation, presentation preparation
+and a GitHub upload script.
 
-Some Kotlin and XML files were drafted at the FULL FILE level, not just
-as isolated snippets. The submitted code should not be described as
-entirely manually authored without AI assistance.
 
-4. WORK PERFORMED / VERIFIED BY THE STUDENT
 
-- Selected the approved project scope and implemented it in Android Studio.
-- Configured Firebase Authentication and Firestore and ran the app.
-- Integrated and adapted the suggested Kotlin/XML code and database rules.
-- Tested the implemented workflows with the Android emulator.
-- Checked persisted Firestore data and GitHub version history.
-- Reviewed the final files and prepared a demonstration.
+------------------------------------------------------------
+4. AI-ASSISTED SECTIONS
+------------------------------------------------------------
+List specific files/sections where AI helped significantly:
 
-Review the statements above and remove or correct anything that does not
-accurately describe what you personally did.
+File: AndroidApp/app/src/main/java/com/example/buildtrack/
+Section: Substantial Kotlin Activity, model, adapter and helper implementation
+File: AndroidApp/app/src/main/res/ and AndroidManifest.xml
+Section: XML layouts, styles, navigation and permissions
+File: Firebase/firestore.rules and Gradle configuration
+Section: Backend integration and role-based database rules
+File: DecisionMath.kt, ProjectInsights.kt, MaterialUsageActivity.kt,
+      SitePhotoStore.kt, MilestonesActivity.kt and report/alert modules
+Section: Decision-support calculations, local storage, testing and debugging
+File: Schema/, Wireframes/, README.md, Doc/ and supporting guides
+Section: Design and documentation assistance
 
-5. LIMITATIONS
+------------------------------------------------------------
+5. DECLARATION
+------------------------------------------------------------
+I declare that:
+- This disclosure is complete and accurate
+- I understand all code in my submission
+- I can explain and modify my work if asked
+- I take full responsibility for my submission
 
-This milestone implements contractor authentication and three core
-contractor modules: Projects, Expenses/Budget, and Material Inventory.
-It does not claim that worker/supervisor dashboards, all original planned
-features, or comprehensive automated testing are complete.
+Signature: Tahmid Faiyaz
+Date: 10/12/26
 
-6. DECLARATION
-
-I have disclosed the AI assistance used in planning, writing, debugging,
-and documenting this project. I understand that I am responsible for
-checking the final code and documentation, demonstrating the working
-features, and answering questions about the implementation.
-
-Student signature/name: Tahmid Faiyaz
-Date: ______________________
-
+============================================================
+Save as: Doc/AI_Declaration.txt
 ============================================================

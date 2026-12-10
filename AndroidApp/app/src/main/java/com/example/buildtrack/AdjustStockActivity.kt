@@ -43,6 +43,7 @@ class AdjustStockActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
 
         setContentView(R.layout.activity_adjust_stock)
+        PremiumUi.decorate(this)
 
         auth = FirebaseAuth.getInstance()
         db = FirebaseFirestore.getInstance()
@@ -206,6 +207,8 @@ class AdjustStockActivity : AppCompatActivity() {
         val materialRef =
             db.collection("materials").document(materialId)
 
+        val movementRef = db.collection("stock_transactions").document()
+
         // Read and update stock atomically
         db.runTransaction { transaction ->
 
@@ -263,11 +266,25 @@ class AdjustStockActivity : AppCompatActivity() {
             )
 
             transaction.update(materialRef, updates)
+            val movement = hashMapOf<String,Any>(
+                "projectId" to projectId,
+                "contractorId" to user.uid,
+                "materialId" to materialId,
+                "type" to (if (isStockIn) "Stock In" else "Stock Out"),
+                "quantity" to amount,
+                "date" to UiKit.today(),
+                "notes" to "Manual stock adjustment",
+                "createdAt" to FieldValue.serverTimestamp()
+            )
+            transaction.set(movementRef, movement)
 
-            // Return the new quantity after transaction success
-            newQuantity
+            // Capture the crossing; notification is sent only after the transaction succeeds.
+            Triple(newQuantity, currentQuantity, document.getLong("minimumStock") ?: 0L)
         }
-            .addOnSuccessListener { newQuantity ->
+            .addOnSuccessListener { result ->
+                val newQuantity = result.first
+                StockNotifications.notifyIfCrossed(this, projectId,
+                    tvMaterialName.text.toString(), result.second, result.first, result.third)
 
                 Log.d(
                     "BuildTrackInventory",

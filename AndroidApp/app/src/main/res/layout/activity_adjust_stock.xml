@@ -2,6 +2,7 @@
 
 <ScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
+    android:background="@color/pr_bg"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true">
@@ -16,7 +17,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Adjust Material Stock"
-            android:textSize="26sp"
+            android:textColor="@color/pr_orange" android:textSize="26sp"
             android:textStyle="bold"
             android:layout_marginBottom="20dp" />
 
@@ -26,7 +27,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal" />
 
-        <TextView
+        <TextView android:textColor="@color/pr_ink"
             android:id="@+id/tvAdjustMaterialName"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -35,7 +36,7 @@
             android:textStyle="bold"
             android:layout_marginTop="20dp" />
 
-        <TextView
+        <TextView android:textColor="@color/pr_ink"
             android:id="@+id/tvAdjustCurrentStock"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -43,7 +44,7 @@
             android:textSize="18sp"
             android:layout_marginTop="12dp" />
 
-        <TextView
+        <TextView android:textColor="@color/pr_ink"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Adjustment Type"
@@ -55,7 +56,7 @@
             android:layout_width="match_parent"
             android:layout_height="50dp" />
 
-        <TextView
+        <TextView android:textColor="@color/pr_ink"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Quantity"

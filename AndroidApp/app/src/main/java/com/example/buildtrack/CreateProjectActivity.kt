@@ -36,6 +36,7 @@ class CreateProjectActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
 
         setContentView(R.layout.activity_create_project)
+        PremiumUi.decorate(this)
 
         // Initialize Firebase
         db = FirebaseFirestore.getInstance()

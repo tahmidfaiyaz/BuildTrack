@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/pr_bg" android:fillViewport="true">
+ <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="16dp" android:orientation="vertical">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="23dp" android:background="@drawable/pr_soft_header">
+    <TextView  android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="SMART MATERIALS" android:textSize="11sp" android:textColor="@color/pr_orange"
+        android:textStyle="bold"   />
+    <TextView  android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Daily consumption" android:textSize="27sp" android:textColor="@color/pr_ink"
+        android:textStyle="bold" android:layout_marginTop="6dp"  />
+    <TextView  android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Forecast shortages before the site runs out." android:textSize="13sp" android:textColor="@color/pr_muted"
+         android:layout_marginTop="6dp"  />
+  </LinearLayout>
+  <TextView android:id="@+id/usageMaterialName" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Loading material..." android:textSize="20sp" android:textColor="@color/pr_ink"
+        android:textStyle="bold" android:layout_marginTop="17dp"  />
+  <ProgressBar android:id="@+id/usageProgress" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center_horizontal" android:layout_marginTop="8dp" />
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+        android:background="@drawable/pr_paper_card" android:padding="18dp" android:layout_marginTop="11dp"><TextView  android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="STOCK FORECAST" android:textSize="11sp" android:textColor="@color/pr_orange"
+        android:textStyle="bold"   /><TextView android:id="@+id/usageCurrentStock" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Current stock" android:textSize="22sp" android:textColor="@color/pr_ink"
+        android:textStyle="bold" android:layout_marginTop="8dp"  /><TextView android:id="@+id/usageForecast" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Forecast" android:textSize="14sp" android:textColor="@color/pr_muted"
+         android:layout_marginTop="9dp"  /><TextView android:id="@+id/usageSimulatedDays" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Simulated days: 0" android:textSize="12sp" android:textColor="@color/pr_orange"
+        android:textStyle="bold" android:layout_marginTop="9dp"  /></LinearLayout>
+  <TextView  android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Daily usage settings" android:textSize="19sp" android:textColor="@color/pr_ink"
+        android:textStyle="bold" android:layout_marginTop="20dp"  />
+  <TextView  android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Planned use per day (whole units)" android:textSize="13sp" android:textColor="@color/pr_muted"
+         android:layout_marginTop="11dp"  />
+  <EditText android:id="@+id/usageDailyInput" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="number" android:hint="5" android:layout_marginTop="6dp" />
+  <TextView  android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Minimum stock warning level" android:textSize="13sp" android:textColor="@color/pr_muted"
+         android:layout_marginTop="13dp"  />
+  <EditText android:id="@+id/usageMinimumInput" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="number" android:hint="10" android:layout_marginTop="6dp" />
+  <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Supplier delivery lead time (days)" android:textSize="13sp" android:layout_marginTop="12dp" />
+  <EditText android:id="@+id/usageLeadInput" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="number" android:hint="3" />
+  <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Target coverage after delivery (days)" android:textSize="13sp" android:layout_marginTop="12dp" />
+  <EditText android:id="@+id/usageCoverageInput" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="number" android:hint="7" />
+  <Button android:id="@+id/usageSave" android:layout_width="match_parent" android:layout_height="52dp"
+        android:text="Save usage settings" android:textAllCaps="false" android:textStyle="bold" android:textSize="14sp"
+        android:background="@drawable/pr_button"
+        android:backgroundTint="@null" android:textColor="@color/white" android:layout_marginTop="15dp" />
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="19dp" android:orientation="vertical" android:background="@drawable/pr_soft_header" android:padding="19dp">
+    <TextView  android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="FACULTY DEMO MODE" android:textSize="12sp" android:textColor="@color/pr_orange"
+        android:textStyle="bold"   />
+    <TextView  android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Simulate one day of material use instantly. Stock changes are recorded in your TEST Firestore database. This is not background scheduling." android:textSize="13sp" android:textColor="@color/pr_ink"
+         android:layout_marginTop="9dp"  />
+    <Button android:id="@+id/usageSimulate" android:layout_width="match_parent" android:layout_height="52dp"
+        android:text="▶ Simulate next day" android:textAllCaps="false" android:textStyle="bold" android:textSize="14sp"
+        android:background="@drawable/pr_button"
+        android:backgroundTint="@null" android:textColor="@color/white" android:layout_marginTop="14dp" />
+  </LinearLayout>
+  <Button android:id="@+id/usageBack" android:layout_width="match_parent" android:layout_height="52dp"
+        android:text="Back to inventory" android:textAllCaps="false" android:textStyle="bold" android:textSize="14sp"
+        android:background="@drawable/pr_button_light" android:tag="premium-secondary"
+        android:backgroundTint="@null" android:textColor="@color/pr_orange" android:layout_marginTop="15dp" />
+ </LinearLayout>
+</ScrollView>

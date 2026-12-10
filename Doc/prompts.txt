@@ -1,93 +1,168 @@
-============================================================
-                  BUILDTRACK - AI PROMPT LOG
-============================================================
-Course: CSE489 - Mobile Application Development
-Project: BuildTrack
-AI tool: ChatGPT
-Coverage: Milestone 1 planning and selected Milestone 2 development
+BUILDTRACK | AI PROMPT LOG
+============================================================================
+Course        : CSE489 – Android Application Development
+Project       : BuildTrack – Smart Construction Management and Decision Support System
+Version       : 2.3 (Final Project)
+AI tool       : ChatGPT
+Coverage      : Milestone 1, Milestone 2 and Final Project
 
-This log contains known user prompts from project conversations. Many
-were accompanied by code, screenshots, or faculty instructions. Long
-code pastes and image attachments are described rather than reproduced.
-Do not claim this is an exhaustive transcript. Add any missing prompts
-from other sessions or tools before final submission.
 
-============================================================
-MILESTONE 1 - PLANNING AND DESIGN (original prompt log)
-============================================================
-01. "Guide me" [faculty project idea submission screenshot]
-02. "the couse is about andriod app development"
-03. "can you give me some more links"
-04. "how hard this type of projects would be"
-05. "can you give me some links from upwork or any other sources"
-06. "can you short list few more from freelancer"
-07. "Can you give titles for these two projects
-Contractor Expense Tracker App and Parking Lot Management App"
-08. "can you give me some more topic, my faculty said the features were only few"
-09. "for the contractor project can you give me the feature list"
-10. "can you list out 10-15 features"
-11. "for the parking app can you also list 10-15 features"
-12. "my faculty approved BuildTrack. Now guide me"
-13. "I want to use kotlin and this is an individual project. My faculty asked for schema and wireframe in the next lab"
-14. "I am not sure, but if we use firebase/firestore database schema, then how we can present it. Can you make that in dbdiagram.io"
-15. "I cannot download the .dbml file"
-16. "yes now I can see the diagram. You have carefully created it, right? I mean the tables? If you are confident, then we can move to wireframe part"
-17. "how about adding arrows, which is going to show how pages are transitioned, I mean which button takes to which page"
-18. "both options"
-19. "I cannot download any files. It says failed to download"
-20. "one update, I asked my faculty about this. Do we need to change anything?" [faculty screenshot]
-21. "quick help, our faculty instructed these, for milestone 1, how should I submit" [milestone screenshot]
-22. "prepare AI_Declaration and prompts file" [declaration template]
+PART A — ORGANIZED PROMPT REGISTER
+============================================================================
 
-============================================================
-MILESTONE 2 - IMPLEMENTATION AND TESTING
-============================================================
+01. Project planning and requirements (Milestone 1)
+----------------------------------------------------------------------------
+001. Request guidance on interpreting the faculty’s project idea submission instructions
+     (screenshot provided).
+002. Clarify that the course focuses on Android application development.
+003. Request additional links for potential project ideas.
+004. Assess the implementation difficulty of the proposed projects.
+005. Request project references from Upwork and other sources.
+006. Shortlist additional project ideas from Freelancer.
+007. Suggest suitable titles for the Contractor Expense Tracker App and Parking Lot
+     Management App.
+008. Propose additional project topics in response to faculty feedback about limited feature
+     scope.
+009. Identify functional requirements for the contractor management project.
+010. Expand the contractor project to approximately 10–15 features.
+011. Identify 10–15 features for the alternative parking application.
+012. Provide a development roadmap for the faculty-approved BuildTrack project.
+013. Plan an individual Kotlin Android project and prepare the schema and wireframes
+     required for the next lab.
 
-The following are verbatim or minimally formatted user prompts from
-known conversations; some included full pasted Kotlin source or images.
+02. Database design, wireframes and initial submission (Milestone 1)
+----------------------------------------------------------------------------
+014. Explain how to represent a Firebase/Firestore database schema in dbdiagram.io.
+015. Resolve the inability to download the DBML schema file.
+016. Review the schema for correctness before proceeding to wireframe design.
+017. Add arrows indicating screen transitions and button-driven navigation.
+018. Include both proposed design options.
+019. Troubleshoot inaccessible downloadable project design files.
+020. Review faculty feedback and identify any required changes to the design (screenshot
+     provided).
+021. Explain the Milestone 1 submission procedure using the faculty instructions (screenshot
+     provided).
+022. Prepare the AI declaration and prompt log using the supplied declaration template.
 
-23. "next time give me the full codes, instead of giving small portions and telling to modify it, that would be better" [followed by ContractorDashboardActivity.kt code]
-24. [Provided complete CreateProjectActivity.kt and requested troubleshooting of returning to the dashboard after project save.]
-25. "yes it's working"
-26. "BuildTrack Stage 2 View Projects is working. My contractor can see projects from Firestore in RecyclerView. Teach me Stage 3 Project Details and Edit Project using complete Kotlin and XML files."
-27. "stage 3 done, now should I make a git push?"
-28. "my git ignore contains these" [followed by .gitignore contents]
-29. "directly inside AndriodApp"
-30. "I already push it, now what should I do"
-31. "no, I mean i made the previous push without modifying it"
-32. [Shared PowerShell screenshot showing tracked AndroidApp/.idea files.]
-33. "done"
-34. "Start BuildTrack Expense Management Stage 1. Guide me step by step with complete Kotlin and XML files, Firestore rules, and testing instructions. Keep it compatible with our existing project management screens."
-35. "BuildTrack Expense Management Stage 1 is working. I can add expenses to individual construction projects and verify them in Firestore. Teach me Stage 2: view expense history, total spending and remaining project budget, with complete Kotlin/XML files and testing instructions."
-36. "BuildTrack Expense Management Stage 2 is working. Expense history, total spending, and remaining budget display correctly. Guide me through the next highest-priority Milestone 2 feature, Material Inventory Management, using complete Kotlin and XML files."
-37. "BuildTrack Material Inventory is working. Adding materials, Stock In, Stock Out, low-stock warnings, and Firestore updates all pass. Help me prepare and verify my complete Milestone 2 submission, including GitHub, documentation, and the demonstration video."
+03. Core implementation and version control (Milestone 2)
+----------------------------------------------------------------------------
 
-Other known milestone development help (supplement with exact prompts
-from earlier chats if needed):
-- Gradle/Firebase Kotlin metadata version conflict and resolution.
-- RegisterActivity and LoginActivity creation and testing.
-- Firebase Authentication and user-profile Firestore integration.
-- Contractor Dashboard implementation and navigation.
-- CreateProjectActivity, RecyclerView project list, project editing.
-- Firestore Security Rules and ownership checks.
-- Real-time expense listings and spending calculation.
-- Material stock transaction handling and input validation.
+024. Troubleshoot navigation back to the contractor dashboard after saving a project
+     (CreateProjectActivity.kt supplied; summarized request).
+025. Confirm that the preceding implementation is working.
+026. Implement project details and editing after verifying Firestore-backed project listing
+     with RecyclerView; provide complete Kotlin and XML files.
+027. Advise whether to commit and push after completing project details and editing.
+028. Review the existing Git ignore configuration (file contents supplied).
+029. Clarify the location of the Git ignore file inside AndroidApp.
+030. Explain the next step after pushing the current project.
+031. Clarify that the previous push occurred before applying the suggested changes.
+032. Troubleshoot tracked Android Studio configuration files under AndroidApp/.idea
+     (PowerShell screenshot supplied; summarized request).
+033. Confirm completion of the preceding version-control step.
 
-============================================================
-FILES / AREAS WHERE AI ASSISTANCE WAS SUBSTANTIAL
-============================================================
-- AndroidApp/app/src/main/java/com/example/buildtrack/
-  MainActivity.kt, RegisterActivity.kt, LoginActivity.kt,
-  ContractorDashboardActivity.kt, CreateProjectActivity.kt,
-  Project.kt, ProjectsActivity.kt, ProjectAdapter.kt,
-  ProjectDetailsActivity.kt, EditProjectActivity.kt,
-  AddExpenseActivity.kt, Expense.kt, ExpensesActivity.kt,
-  ExpenseAdapter.kt, Material.kt, MaterialAdapter.kt,
-  InventoryActivity.kt, AddMaterialActivity.kt, AdjustStockActivity.kt.
-- AndroidApp/app/src/main/res/layout/ (corresponding XML files).
-- Firestore Security Rules for users/projects/expenses/materials.
-- Schema/, Wireframes/, README.md, and Doc/ documentation.
+04. Expenses, inventory and milestone validation (Milestone 2)
+----------------------------------------------------------------------------
 
-The above listing describes AI assistance; check actual repository file
-names and remove any file not present in your final submitted version.
-============================================================
+035. Implement expense history, total spending and remaining-budget calculations after
+     successful expense creation testing.
+036. Implement material inventory management following successful expense and budget
+     testing, using complete Kotlin/XML files.
+037. Prepare and verify Milestone 2 submission after successful inventory, stock adjustment,
+     low-stock warning and Firestore tests; include GitHub, documentation and video
+     guidance.
+
+05. Full application integration and Firebase configuration (Final Project)
+----------------------------------------------------------------------------
+038. Estimate the effort required to complete the entire project.
+
+
+
+
+044. Explain how to connect the downloaded complete version to Firestore.
+045. Propose a separate Firebase testing project to preserve the previous working version
+     and enable rollback.
+046. Provide a structured testing sequence for the running application.
+047. Confirm successful completion of Phase 1 testing.
+048. Provide step-by-step testing instructions for workforce management, daily attendance
+     and QR attendance after all five Phase 2 expense/inventory tests pass.
+
+06. Technical understanding and viva preparation (Final Project)
+----------------------------------------------------------------------------
+049. Prepare viva questions and explanations for Milestone 2.
+050. Identify the source files containing Firebase operations.
+051. Explain how the Android application connects to Firestore and how that connection
+     relates to the Firebase account.
+052. Identify the location of the Firebase JSON configuration file.
+053. Explain the registration, login and authentication implementation.
+054. Explain whether Firebase stores passwords using hashing.
+055. Identify the implemented user roles.
+
+07. Faculty feedback, interface design and decision support (Final Project)
+----------------------------------------------------------------------------
+056. Propose UI improvements and automated daily material-consumption calculations with
+     low-stock notifications; explain how to simulate daily usage during the faculty
+     demonstration.
+057. Adopt the proposed modern contractor dashboard and introduce project-site photograph
+     selection and storage.
+058. Identify a no-billing image solution while retaining normal data storage in Firebase.
+059. Provide the complete upgraded project source.
+060. Describe the interface implemented in the upgraded version.
+061. Adapt the interface to the supplied visual reference (reference and emulator
+     screenshots provided).
+062. Redesign the application while preserving the existing login and registration screens.
+063. Confirm whether the Firebase configuration JSON must be copied into the redesigned
+     project.
+064. Evaluate the project’s technical depth and whether its functionality is too basic.
+065. Suggest improvements that strengthen the existing application.
+066. Implement the proposed decision-support enhancements to improve the final project’s
+     technical and presentation quality.
+
+08. System testing, debugging and validation (Final Project)
+----------------------------------------------------------------------------
+067. Provide step-by-step instructions for setting up and testing the upgraded application.
+068. Confirm completion of setup and dashboard testing.
+069. Identify the project details screen in the redesigned interface (screenshots supplied).
+070. Validate budget forecasts and health scores at 40% and 75% completion using supplied
+     Project Intelligence screenshots (attachment-based interaction).
+071. Confirm receipt of the low-stock notification and provide stock-consumption
+     screenshots.
+072. Confirm that Project Intelligence works using a screenshot with all four health
+     indicators.
+073. Generate fictional construction-stage photographs for the site gallery demonstration.
+074. Diagnose the photo-saving error “Cannot open selected photo” shown in the supplied
+     screenshot; correct SitePhotoStore.kt (attachment-based interaction).
+075. Provide the complete corrected source code for direct replacement.
+076. Provide Phase 7 notification-center and PDF-report tests after confirmation of
+     successful photo, comparison, milestone and budget integration tests.
+077. Provide Phase 8 tests for QR attendance, payroll, tasks, suppliers, supervisor/worker
+     accounts and final validation after all nine Phase 7 tests pass.
+078. Clarify the distinction between earned wages and payments received in the worker
+     payroll interface.
+079. Guide final submission, GitHub publication, documentation, presentation recording and
+     viva preparation after the student reports successful final functionality and security
+     tests.
+
+09. GitHub publication, documentation and demonstration (Final Project)
+----------------------------------------------------------------------------
+080. Assess whether the updated project can be pushed directly to the existing GitHub
+     repository.
+081. Provide the tested BuildTrack_Decision_Support.zip archive, including the local gallery
+     fix, for repository publication (attachment-only entry).
+082. Troubleshoot the PowerShell error indicating that PUSH is not recognized (screenshot
+     supplied; summarized request).
+083. Explain the Git diff preview displayed by the publication script (screenshot supplied).
+084. Verify the repository and confirm the updated branch contents.
+085. Prepare an 8–10 minute presentation plan covering implemented features, codebase and
+     development challenges, based on the faculty instructions and report template.
+086. Explain how to demonstrate image selection and saving using the Android emulator.
+087. Troubleshoot the black emulator display following a successful application installation
+     (screenshot supplied).
+088. Prepare the final project report and prompt log using the previously supplied faculty
+     formats.
+089. Reorganize the AI prompt log into a more formal and structured document.
+
+
+
+END OF RECORD
+============================================================================

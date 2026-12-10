@@ -1,39 +1,34 @@
-
-
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:gravity="center"
-    android:padding="24dp">
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="BuildTrack"
-        android:textSize="32sp"
-        android:textStyle="bold"
-        android:layout_marginBottom="12dp"/>
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Construction Management System"
-        android:textSize="16sp"
-        android:layout_marginBottom="32dp"/>
-
-    <Button
-        android:id="@+id/btnOpenRegister"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Create Account"/>
-
-    <Button
-        android:id="@+id/btnOpenLogin"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Login"
-        android:layout_marginTop="12dp"/>
-
-</LinearLayout>
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:background="@color/pr_bg">
+<LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="18dp" android:gravity="center_vertical">
+ <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp" android:background="@drawable/pr_hero">
+   <TextView  android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="◉  BUILDTRACK" android:textSize="18sp" android:textColor="@color/white"
+        android:textStyle="bold"   />
+   <TextView  android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Build better.&#10;Track smarter." android:textSize="33sp" android:textColor="@color/white"
+        android:textStyle="bold" android:layout_marginTop="25dp"  />
+   <TextView  android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Your construction sites, materials and people in one beautiful workspace." android:textSize="15sp" android:textColor="#FFFFEDE2"
+         android:layout_marginTop="15dp"  />
+   <com.example.buildtrack.ConstructionSketchView android:layout_width="match_parent" android:layout_height="200dp" android:layout_marginTop="12dp" android:background="@drawable/pr_soft_header" />
+ </LinearLayout>
+ <TextView  android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Get started" android:textSize="23sp" android:textColor="@color/pr_ink"
+        android:textStyle="bold" android:layout_marginTop="24dp"  />
+ <Button android:id="@+id/btnOpenRegister" android:layout_width="match_parent" android:layout_height="52dp"
+        android:text="Create account" android:textAllCaps="false" android:textStyle="bold" android:textSize="14sp"
+        android:background="@drawable/pr_button"
+        android:backgroundTint="@null" android:textColor="@color/white" android:layout_marginTop="15dp" />
+ <Button android:id="@+id/btnOpenLogin" android:layout_width="match_parent" android:layout_height="52dp"
+        android:text="Log in" android:textAllCaps="false" android:textStyle="bold" android:textSize="14sp"
+        android:background="@drawable/pr_button_light" android:tag="premium-secondary"
+        android:backgroundTint="@null" android:textColor="@color/pr_orange" android:layout_marginTop="10dp" />
+ <Button android:id="@+id/btnJoinTeam" android:layout_width="match_parent" android:layout_height="52dp"
+        android:text="Join with staff invitation" android:textAllCaps="false" android:textStyle="bold" android:textSize="14sp"
+        android:background="@drawable/pr_button_light" android:tag="premium-secondary"
+        android:backgroundTint="@null" android:textColor="@color/pr_orange" android:layout_marginTop="10dp" />
+ <TextView  android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Built for construction teams. Powered by your existing Firebase project." android:textSize="12sp" android:textColor="@color/pr_muted"
+         android:layout_marginTop="20dp" android:gravity="center" />
+</LinearLayout></ScrollView>

@@ -2,6 +2,10 @@
 package com.example.buildtrack
 
 import android.content.Intent
+import android.graphics.BitmapFactory
+import android.widget.ImageView
+import android.app.AlertDialog
+import com.google.firebase.firestore.FieldValue
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
@@ -36,6 +40,7 @@ class ProjectDetailsActivity : AppCompatActivity() {
     private lateinit var btnManageMaterials: Button
 
     private var projectId = ""
+    private var isArchived = false
 
     private var projectListener: ListenerRegistration? = null
 
@@ -43,6 +48,7 @@ class ProjectDetailsActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
 
         setContentView(R.layout.activity_project_details)
+        PremiumUi.decorate(this)
 
         auth = FirebaseAuth.getInstance()
         db = FirebaseFirestore.getInstance()
@@ -125,11 +131,72 @@ class ProjectDetailsActivity : AppCompatActivity() {
             startActivity(intent)
         }
 
+        findViewById<Button>(R.id.btnWorkers).setOnClickListener {
+            UiKit.go(this,WorkersActivity::class.java,projectId)
+        }
+        findViewById<Button>(R.id.btnPayroll).setOnClickListener {
+            UiKit.go(this,PayrollActivity::class.java,projectId)
+        }
+        findViewById<Button>(R.id.btnTasks).setOnClickListener {
+            UiKit.go(this,TasksActivity::class.java,projectId)
+        }
+        findViewById<Button>(R.id.btnProgress).setOnClickListener {
+            UiKit.go(this,ProgressActivity::class.java,projectId)
+        }
+        findViewById<Button>(R.id.btnSuppliers).setOnClickListener {
+            UiKit.go(this,SuppliersActivity::class.java,projectId)
+        }
+        findViewById<Button>(R.id.btnIntelligence).setOnClickListener { UiKit.go(this, InsightsActivity::class.java, projectId) }
+        findViewById<Button>(R.id.btnMilestones).setOnClickListener { UiKit.go(this, MilestonesActivity::class.java, projectId) }
+        findViewById<Button>(R.id.btnReports).setOnClickListener {
+            UiKit.go(this,ReportsActivity::class.java,projectId)
+        }
+        findViewById<Button>(R.id.btnAlerts).setOnClickListener {
+            UiKit.go(this,AlertsActivity::class.java,projectId)
+        }
+
+        findViewById<Button>(R.id.btnArchiveProject).setOnClickListener {
+            val nextStatus = if (isArchived) "Planned" else "Archived"
+            val message = if (isArchived)
+                "Restore this project? Its records will remain intact."
+            else "Archive this project? No data will be deleted. You can restore it later."
+            AlertDialog.Builder(this).setTitle("Confirm Project Status")
+                .setMessage(message)
+                .setPositiveButton(if (isArchived) "Restore" else "Archive") { _, _ ->
+                    db.collection("projects").document(projectId)
+                        .update(mapOf("status" to nextStatus,"updatedAt" to FieldValue.serverTimestamp()))
+                        .addOnSuccessListener { showMessage("Project $nextStatus") }
+                        .addOnFailureListener { showMessage("Update failed: ${it.localizedMessage}") }
+                }.setNegativeButton("Cancel",null).show()
+        }
+
+        findViewById<Button>(R.id.btnSitePhotos).setOnClickListener {
+            UiKit.go(this, SitePhotosActivity::class.java, projectId)
+        }
+
+        findViewById<Button>(R.id.btnInviteStaff).setOnClickListener {
+            UiKit.go(this, InviteStaffActivity::class.java, projectId)
+        }
+
         // Return to Projects
         findViewById<Button>(R.id.btnBackToProjects)
             .setOnClickListener {
                 finish()
             }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        val uid = auth.currentUser?.uid ?: return
+        val cover = SitePhotoStore.cover(this, uid, projectId)
+        val image = findViewById<ImageView>(R.id.detailCoverImage)
+        if (cover == null) {
+            image.visibility = View.GONE
+        } else {
+            image.visibility = View.VISIBLE
+            image.setImageBitmap(BitmapFactory.decodeFile(cover.absolutePath,
+                BitmapFactory.Options().apply { inSampleSize = 2 }))
+        }
     }
 
     override fun onStart() {
@@ -148,10 +215,14 @@ class ProjectDetailsActivity : AppCompatActivity() {
         }
 
         // Disable actions until project is verified
+        findViewById<Button>(R.id.btnSitePhotos).isEnabled = false
+        findViewById<Button>(R.id.btnInviteStaff).isEnabled = false
         btnEdit.isEnabled = false
         btnAddExpense.isEnabled = false
         btnViewExpenses.isEnabled = false
         btnManageMaterials.isEnabled = false
+        findViewById<Button>(R.id.btnArchiveProject).isEnabled = false
+        listOf(R.id.btnWorkers,R.id.btnPayroll,R.id.btnTasks,R.id.btnProgress,R.id.btnSuppliers,R.id.btnReports,R.id.btnAlerts,R.id.btnIntelligence,R.id.btnMilestones).forEach { findViewById<Button>(it).isEnabled = false }
 
         progressLoading.visibility = View.VISIBLE
 
@@ -165,10 +236,14 @@ class ProjectDetailsActivity : AppCompatActivity() {
 
                 if (error != null) {
 
+                    findViewById<Button>(R.id.btnSitePhotos).isEnabled = false
+        findViewById<Button>(R.id.btnInviteStaff).isEnabled = false
                     btnEdit.isEnabled = false
                     btnAddExpense.isEnabled = false
                     btnViewExpenses.isEnabled = false
                     btnManageMaterials.isEnabled = false
+        findViewById<Button>(R.id.btnArchiveProject).isEnabled = false
+        listOf(R.id.btnWorkers,R.id.btnPayroll,R.id.btnTasks,R.id.btnProgress,R.id.btnSuppliers,R.id.btnReports,R.id.btnAlerts,R.id.btnIntelligence,R.id.btnMilestones).forEach { findViewById<Button>(it).isEnabled = false }
 
                     showMessage(
                         "Unable to load project: ${error.localizedMessage}"
@@ -239,10 +314,22 @@ class ProjectDetailsActivity : AppCompatActivity() {
                     completion.toInt().coerceIn(0, 100)
 
                 // Enable all project actions
+                findViewById<Button>(R.id.btnSitePhotos).isEnabled = true
+                findViewById<Button>(R.id.btnInviteStaff).isEnabled = status != "Archived"
                 btnEdit.isEnabled = true
                 btnAddExpense.isEnabled = true
                 btnViewExpenses.isEnabled = true
                 btnManageMaterials.isEnabled = true
+                isArchived = status == "Archived"
+                val archiveButton = findViewById<Button>(R.id.btnArchiveProject)
+                archiveButton.isEnabled = true
+                archiveButton.text = if (isArchived) "Restore Project" else "Archive Project"
+                if (isArchived) {
+                    btnAddExpense.isEnabled = false
+                    btnViewExpenses.isEnabled = true // Existing expenses remain readable
+                    btnManageMaterials.isEnabled = true // Existing inventory remains readable
+                }
+                listOf(R.id.btnWorkers,R.id.btnPayroll,R.id.btnTasks,R.id.btnProgress,R.id.btnSuppliers,R.id.btnReports,R.id.btnAlerts,R.id.btnIntelligence,R.id.btnMilestones).forEach { findViewById<Button>(it).isEnabled = true }
             }
     }
 

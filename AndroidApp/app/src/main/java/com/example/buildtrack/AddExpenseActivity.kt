@@ -12,6 +12,8 @@ import android.widget.ProgressBar
 import android.widget.Spinner
 import android.widget.TextView
 import android.widget.Toast
+import android.widget.ImageView
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FieldValue
@@ -33,6 +35,17 @@ class AddExpenseActivity : AppCompatActivity() {
     private lateinit var btnCancel: Button
     private lateinit var progressProject: ProgressBar
 
+    private var receiptImage = ""
+    private val receiptPicker = registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
+        if (uri != null) {
+            val encoded = ImageCodec.encode(this, uri)
+            if (encoded == null) showMessage("Receipt image too large; choose another")
+            else {
+                receiptImage = encoded
+                ImageCodec.decode(encoded)?.let { findViewById<ImageView>(R.id.ivReceiptPreview).setImageBitmap(it) }
+            }
+        }
+    }
     private var projectId = ""
     private var expenseDate: String? = null
 
@@ -48,6 +61,7 @@ class AddExpenseActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
 
         setContentView(R.layout.activity_add_expense)
+        PremiumUi.decorate(this)
 
         // Initialize Firebase
         auth = FirebaseAuth.getInstance()
@@ -115,6 +129,8 @@ class AddExpenseActivity : AppCompatActivity() {
         btnDate.setOnClickListener {
             openDatePicker()
         }
+
+        findViewById<Button>(R.id.btnPickReceipt).setOnClickListener { receiptPicker.launch("image/*") }
 
         // Save expense
         btnSave.setOnClickListener {
@@ -314,6 +330,8 @@ class AddExpenseActivity : AppCompatActivity() {
             "expenseDate" to date,
             "createdAt" to FieldValue.serverTimestamp()
         )
+
+        if (receiptImage.isNotBlank()) expenseData["receiptImageBase64"] = receiptImage
 
         // Save the expense in Firestore
         db.collection("expenses")

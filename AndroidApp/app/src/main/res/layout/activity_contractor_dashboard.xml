@@ -1,60 +1,104 @@
-
-
-<ScrollView
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:fillViewport="true">
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="24dp">
-
-        <TextView
-            android:id="@+id/tvWelcome"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Welcome to BuildTrack"
-            android:textSize="26sp"
-            android:textStyle="bold"
-            android:layout_marginTop="40dp"/>
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Contractor Dashboard"
-            android:textSize="18sp"
-            android:layout_marginTop="12dp"/>
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Manage your construction projects."
-            android:textSize="16sp"
-            android:layout_marginTop="32dp"
-            android:layout_marginBottom="24dp"/>
-
-        <Button
-            android:id="@+id/btnCreateProject"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Create New Project"/>
-
-        <Button
-            android:id="@+id/btnViewProjects"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="View My Projects"
-            android:layout_marginTop="12dp"/>
-
-        <Button
-            android:id="@+id/btnLogout"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Logout"
-            android:layout_marginTop="40dp"/>
-
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@color/pr_bg">
+<ScrollView android:id="@+id/dashboardScroll" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true" android:clipToPadding="false" android:scrollbars="none">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp" android:paddingBottom="26dp">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+    android:background="@drawable/pr_hero" android:padding="21dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+      <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="◉  BUILDTRACK" android:textColor="@color/white" android:textStyle="bold" android:letterSpacing="0.06" android:textSize="17sp" />
+      <ImageView android:id="@+id/dashboardBell" android:layout_width="39dp" android:layout_height="39dp" android:padding="10dp" android:src="@drawable/pr_ic_bell" android:background="@drawable/pr_white_chip" android:contentDescription="Project alerts" android:clickable="true" android:focusable="true" />
     </LinearLayout>
+    <TextView android:id="@+id/tvWelcome" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Welcome back!" android:textSize="27sp" android:textColor="@color/white"
+        android:textStyle="bold" android:layout_marginTop="21dp"  />
+    <TextView  android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Keep every site moving forward." android:textSize="14sp" android:textColor="#FFF7E7"
+         android:layout_marginTop="5dp"  />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="bottom" android:orientation="horizontal" android:layout_marginTop="20dp">
+      <TextView android:id="@+id/dashboardOverallCompletion" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0%" android:textColor="@color/white" android:textStyle="bold" android:textSize="42sp" />
+      <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="9dp" android:layout_marginStart="12dp" android:text="Average project
+completion" android:textSize="12sp" android:textColor="@color/white" />
+    </LinearLayout>
+    <TextView android:id="@+id/dashboardTotalProjects" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Loading projects..." android:textColor="#FFF3E5" android:layout_marginTop="5dp" android:textSize="13sp" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginTop="21dp" android:background="@drawable/pr_paper_card" android:padding="15dp">
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Project progress" android:textColor="@color/pr_ink" android:textStyle="bold" android:textSize="14sp" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="LIVE OVERVIEW" android:textColor="@color/pr_orange" android:textSize="10sp" android:textStyle="bold" />
+      </LinearLayout>
+      <com.example.buildtrack.ProgressSparkView android:id="@+id/dashboardSpark" android:layout_width="match_parent" android:layout_height="86dp" android:layout_marginTop="8dp" />
+      <TextView android:id="@+id/dashboardChartCaption" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Completion across your recent projects" android:textSize="11sp" android:textColor="@color/pr_muted" />
+    </LinearLayout>
+  </LinearLayout>
+  <TextView  android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Overview" android:textSize="21sp" android:textColor="@color/pr_ink"
+        android:textStyle="bold" android:layout_marginTop="22dp" android:layout_marginBottom="12dp" />
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginBottom="10dp"><LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:orientation="vertical" android:minHeight="116dp" android:padding="16dp" android:background="@drawable/pr_paper_card" android:layout_marginEnd="6dp">
+            <ImageView android:layout_width="23dp" android:layout_height="23dp" android:src="@drawable/pr_ic_projects" android:contentDescription="Active projects" />
+            <TextView android:id="@+id/dashboardActiveProjects" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="—" android:textSize="22sp" android:maxLines="1" android:ellipsize="end" android:textStyle="bold" android:textColor="@color/pr_ink" />
+            <TextView  android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Active projects" android:textSize="12sp" android:textColor="@color/pr_muted"
+         android:layout_marginTop="4dp"  />
+          </LinearLayout><LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:orientation="vertical" android:minHeight="116dp" android:padding="16dp" android:background="@drawable/pr_paper_card" android:layout_marginStart="6dp">
+            <ImageView android:layout_width="23dp" android:layout_height="23dp" android:src="@drawable/pr_ic_worker" android:contentDescription="Workers" />
+            <TextView android:id="@+id/dashboardTotalWorkers" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="—" android:textSize="22sp" android:maxLines="1" android:ellipsize="end" android:textStyle="bold" android:textColor="@color/pr_ink" />
+            <TextView  android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Workers" android:textSize="12sp" android:textColor="@color/pr_muted"
+         android:layout_marginTop="4dp"  />
+          </LinearLayout></LinearLayout><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginBottom="10dp"><LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:orientation="vertical" android:minHeight="116dp" android:padding="16dp" android:background="@drawable/pr_paper_card" android:layout_marginEnd="6dp">
+            <ImageView android:layout_width="23dp" android:layout_height="23dp" android:src="@drawable/pr_ic_wallet" android:contentDescription="Total spending" />
+            <TextView android:id="@+id/dashboardTotalExpense" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="—" android:textSize="22sp" android:maxLines="1" android:ellipsize="end" android:textStyle="bold" android:textColor="@color/pr_ink" />
+            <TextView  android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Total spending" android:textSize="12sp" android:textColor="@color/pr_muted"
+         android:layout_marginTop="4dp"  />
+          </LinearLayout><LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:orientation="vertical" android:minHeight="116dp" android:padding="16dp" android:background="@drawable/pr_paper_card" android:layout_marginStart="6dp">
+            <ImageView android:layout_width="23dp" android:layout_height="23dp" android:src="@drawable/pr_ic_alert" android:contentDescription="Stock alerts" />
+            <TextView android:id="@+id/dashboardLowStock" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="—" android:textSize="22sp" android:maxLines="1" android:ellipsize="end" android:textStyle="bold" android:textColor="@color/pr_ink" />
+            <TextView  android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Stock alerts" android:textSize="12sp" android:textColor="@color/pr_muted"
+         android:layout_marginTop="4dp"  />
+          </LinearLayout></LinearLayout>
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="12dp" android:layout_marginBottom="12dp">
+    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Your workspaces" android:textColor="@color/pr_ink" android:textStyle="bold" android:textSize="21sp" />
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="RECENT PROJECTS" android:textColor="@color/pr_orange" android:textStyle="bold" android:textSize="10sp" />
+  </LinearLayout>
+  <ProgressBar android:id="@+id/dashboardLoading" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center_horizontal" />
+  <Button android:id="@+id/dashboardIntelligence" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginBottom="12dp" android:text="Project intelligence · Health &amp; risks" />
+  <LinearLayout android:id="@+id/dashboardProjectsContainer" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+  <LinearLayout android:id="@+id/dashboardEmptyProjects" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/pr_paper_card" android:padding="18dp" android:visibility="gone">
+    <com.example.buildtrack.ConstructionSketchView android:layout_width="match_parent" android:layout_height="156dp" android:background="@drawable/pr_blueprint" />
+    <TextView  android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Your next build starts here" android:textSize="17sp" android:textColor="@color/pr_ink"
+        android:textStyle="bold" android:layout_marginTop="12dp"  />
+    <TextView  android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Create a project to see its progress, stock and site photos in one place." android:textSize="12sp" android:textColor="@color/pr_muted"
+         android:layout_marginTop="3dp"  />
+  </LinearLayout>
+  <TextView  android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Quick actions" android:textSize="21sp" android:textColor="@color/pr_ink"
+        android:textStyle="bold" android:layout_marginTop="21dp" android:layout_marginBottom="10dp" />
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+   <Button android:id="@+id/btnCreateProject" android:layout_width="0dp" android:layout_height="52dp" android:layout_weight="1" android:layout_marginEnd="5dp" android:text="+ New project" />
+   <Button android:id="@+id/btnViewProjects" android:layout_width="0dp" android:layout_height="52dp" android:layout_weight="1" android:layout_marginStart="5dp" android:text="View all" />
+  </LinearLayout>
+  <Button android:id="@+id/btnLogout" android:layout_width="match_parent" android:layout_height="48dp" android:text="Sign out" android:layout_marginTop="18dp" />
+</LinearLayout>
 </ScrollView>
+<LinearLayout android:layout_width="match_parent" android:layout_height="76dp" android:orientation="horizontal"
+  android:background="@drawable/pr_nav" android:gravity="center_vertical" android:paddingStart="14dp" android:paddingEnd="14dp" android:elevation="12dp"><LinearLayout android:id="@+id/dashboardNavHome" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:gravity="center" android:clickable="true" android:focusable="true" android:contentDescription="Home">
+      <ImageView android:layout_width="23dp" android:layout_height="23dp" android:src="@drawable/pr_ic_home" android:contentDescription="Home" />
+      <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Home" android:textColor="@color/pr_orange" android:textStyle="bold" android:textSize="11sp" />
+    </LinearLayout><LinearLayout android:id="@+id/dashboardNavProjects" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:gravity="center" android:clickable="true" android:focusable="true" android:contentDescription="Projects">
+      <ImageView android:layout_width="23dp" android:layout_height="23dp" android:src="@drawable/pr_ic_projects" android:contentDescription="Projects" />
+      <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Projects" android:textColor="@color/pr_muted" android:textStyle="bold" android:textSize="11sp" />
+    </LinearLayout><LinearLayout android:id="@+id/dashboardNavInventory" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:gravity="center" android:clickable="true" android:focusable="true" android:contentDescription="Materials">
+      <ImageView android:layout_width="23dp" android:layout_height="23dp" android:src="@drawable/pr_ic_inventory" android:contentDescription="Materials" />
+      <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Materials" android:textColor="@color/pr_muted" android:textStyle="bold" android:textSize="11sp" />
+    </LinearLayout><LinearLayout android:id="@+id/dashboardNavAccount" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:gravity="center" android:clickable="true" android:focusable="true" android:contentDescription="Account">
+      <ImageView android:layout_width="23dp" android:layout_height="23dp" android:src="@drawable/pr_ic_account" android:contentDescription="Account" />
+      <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Account" android:textColor="@color/pr_muted" android:textStyle="bold" android:textSize="11sp" />
+    </LinearLayout></LinearLayout>
+</LinearLayout>

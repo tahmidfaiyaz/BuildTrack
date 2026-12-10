@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp" android:background="@drawable/pr_paper_card" android:layout_marginBottom="12dp" android:clickable="true" android:focusable="true">
+  <FrameLayout android:layout_width="match_parent" android:layout_height="158dp" android:background="@drawable/pr_blueprint">
+   <com.example.buildtrack.ConstructionSketchView android:id="@+id/dashboardProjectSketch" android:layout_width="match_parent" android:layout_height="match_parent" />
+   <ImageView android:id="@+id/dashboardProjectImage" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" android:contentDescription="Site cover photo" android:visibility="gone" />
+  </FrameLayout>
+  <TextView android:id="@+id/dashboardProjectTitle" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Project name" android:textSize="18sp" android:textColor="@color/pr_ink"
+        android:textStyle="bold" android:layout_marginTop="13dp"  />
+  <TextView android:id="@+id/dashboardProjectMeta" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Location · Ongoing" android:textSize="12sp" android:textColor="@color/pr_muted"
+         android:layout_marginTop="3dp"  />
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:layout_marginTop="12dp">
+    <TextView android:id="@+id/dashboardProjectProgress" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="0% complete" android:textColor="@color/pr_orange" android:textStyle="bold" android:textSize="13sp" />
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="OPEN WORKSPACE  ›" android:textColor="@color/pr_muted" android:textSize="10sp" android:textStyle="bold" />
+  </LinearLayout>
+  <ProgressBar android:id="@+id/dashboardProjectBar" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="7dp" android:progressDrawable="@drawable/pr_progress" android:layout_marginTop="8dp" android:max="100" />
+</LinearLayout>

@@ -5,6 +5,10 @@
     <uses-permission
         android:name="android.permission.INTERNET" />
 
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-feature android:name="android.hardware.camera" android:required="false"/>
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -82,5 +86,39 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
+        <activity android:name=".WorkersActivity" android:exported="false" />
+        <activity android:name=".AddWorkerActivity" android:exported="false" />
+        <activity android:name=".AttendanceActivity" android:exported="false" />
+        <activity android:name=".PayrollActivity" android:exported="false" />
+        <activity android:name=".RecordPaymentActivity" android:exported="false" />
+        <activity android:name=".TasksActivity" android:exported="false" />
+        <activity android:name=".AddTaskActivity" android:exported="false" />
+        <activity android:name=".ProgressActivity" android:exported="false" />
+        <activity android:name=".AddProgressActivity" android:exported="false" />
+        <activity android:name=".SuppliersActivity" android:exported="false" />
+        <activity android:name=".AddSupplierActivity" android:exported="false" />
+        <activity android:name=".PurchasesActivity" android:exported="false" />
+        <activity android:name=".AddPurchaseActivity" android:exported="false" />
+        <activity android:name=".QrAttendanceActivity" android:exported="false" />
+        <activity android:name=".StockHistoryActivity" android:exported="false" />
+        <activity android:name=".AlertsActivity" android:exported="false" />
+        <activity android:name=".InsightsActivity" android:exported="false" />
+        <activity android:name=".MilestonesActivity" android:exported="false" />
+        <activity android:name=".ReportsActivity" android:exported="false" />
+        <activity android:name=".InviteStaffActivity" android:exported="false" />
+        <activity android:name=".JoinTeamActivity" android:exported="false" />
+        <activity android:name=".TeamDashboardActivity" android:exported="false" />
+        <activity android:name=".TeamTasksActivity" android:exported="false" />
+        <activity android:name=".TeamAttendanceActivity" android:exported="false" />
+        <activity android:name=".TeamWagesActivity" android:exported="false" />
+        <activity android:name=".TeamProgressActivity" android:exported="false" />
+        <activity android:name=".MaterialUsageActivity" android:exported="false" />
+        <activity android:name=".SitePhotosActivity" android:exported="false" />
+        <provider android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false" android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/buildtrack_file_paths" />
+        </provider>
     </application>
 </manifest>

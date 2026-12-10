@@ -5,6 +5,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import android.widget.ImageView
 import androidx.recyclerview.widget.RecyclerView
 import java.text.NumberFormat
 import java.util.Locale
@@ -28,6 +29,8 @@ class ExpenseAdapter :
 
         val tvAmount: TextView =
             itemView.findViewById(R.id.tvExpenseAmount)
+
+        val receipt: ImageView = itemView.findViewById(R.id.ivExpenseReceipt)
     }
 
     override fun onCreateViewHolder(
@@ -68,6 +71,11 @@ class ExpenseAdapter :
 
         holder.tvAmount.text =
             "৳$formattedAmount"
+
+        val photo = expense.receiptImageBase64.takeIf { it.isNotBlank() }?.let { ImageCodec.decode(it) }
+        holder.receipt.visibility = if (photo == null) View.GONE else View.VISIBLE
+        if (photo != null) holder.receipt.setImageBitmap(photo)
+        else holder.receipt.setImageDrawable(null)
     }
 
     override fun getItemCount(): Int {
